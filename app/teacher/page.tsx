@@ -82,13 +82,13 @@ export default function TeacherDashboard() {
                   <div>
                     <p className="text-sm text-muted-foreground">{stat.title}</p>
                     <p className="text-3xl font-bold text-foreground mt-1">{stat.value}</p>
-                    <p className="text-sm text-primary mt-1 flex items-center gap-1">
+                    <p className="text-sm text-orange-600 mt-1 flex items-center gap-1">
                       <TrendingUp className="w-3 h-3" />
                       {stat.change}
                     </p>
                   </div>
                   <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
-                    <Icon className="w-6 h-6 text-primary" />
+                    <Icon className="w-6 h-6 text-orange-600" />
                   </div>
                 </div>
               </CardContent>
@@ -101,7 +101,7 @@ export default function TeacherDashboard() {
       <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <Star className="w-5 h-5 text-primary" />
+            <Star className="w-5 h-5 text-orange-600" />
             Review Insights
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -123,7 +123,7 @@ export default function TeacherDashboard() {
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-foreground">{review.student}</span>
                   {review.credibility === "high" ? (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-gradient-to-r from-orange-100 to-orange-50 text-primary">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-600">
                       Verified Learner
                     </span>
                   ) : (
@@ -139,7 +139,7 @@ export default function TeacherDashboard() {
                       key={i}
                       className={cn(
                         "w-4 h-4",
-                        i < review.rating ? "text-primary fill-current" : "text-muted-foreground"
+                        i < review.rating ? "text-orange-500 fill-current" : "text-gray-300"
                       )}
                     />
                   ))}

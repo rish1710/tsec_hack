@@ -24,8 +24,8 @@ export default function StudentDashboard() {
       <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
-              <BookOpen className="w-5 h-5 text-primary" />
+            <div className="p-2 rounded-xl bg-orange-100">
+              <BookOpen className="w-5 h-5 text-orange-600" />
             </div>
             Ask Murph
           </CardTitle>
@@ -36,8 +36,8 @@ export default function StudentDashboard() {
         <CardContent>
           <div className="min-h-[200px] mb-4 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <BookOpen className="w-4 h-4 text-primary" />
+              <div className="p-2 rounded-xl bg-orange-100">
+                <BookOpen className="w-4 h-4 text-orange-600" />
               </div>
               <div className="space-y-1">
                 <p className="text-sm font-medium text-foreground">Murph</p>
@@ -68,7 +68,7 @@ export default function StudentDashboard() {
         <Card className="glass-card group hover:shadow-xl hover:shadow-orange-200/20 transition-all">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-foreground">
-              <Play className="w-5 h-5 text-primary" />
+              <Play className="w-5 h-5 text-orange-600" />
               Active Session
             </CardTitle>
           </CardHeader>
@@ -77,7 +77,7 @@ export default function StudentDashboard() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-foreground">Introduction to Python</span>
-                  <span className="text-xs text-primary font-medium px-2 py-1 rounded-full bg-primary/10">
+                  <span className="text-xs text-orange-600 font-medium px-2 py-1 rounded-full bg-orange-100">
                     Live
                   </span>
                 </div>
@@ -87,7 +87,7 @@ export default function StudentDashboard() {
                     <Clock className="w-4 h-4" />
                     <span className="text-sm">12 min</span>
                   </div>
-                  <span className="text-sm font-medium text-primary">Rs. 60</span>
+                  <span className="text-sm font-medium text-orange-600">Rs. 60</span>
                 </div>
               </div>
               <Button asChild variant="outline" className="w-full border-orange-200/50 text-foreground hover:bg-orange-50 hover:text-foreground bg-white/50">
@@ -104,7 +104,7 @@ export default function StudentDashboard() {
         <Card className="glass-card group hover:shadow-xl hover:shadow-orange-200/20 transition-all">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-foreground">
-              <Clock className="w-5 h-5 text-primary" />
+              <Clock className="w-5 h-5 text-orange-600" />
               Last Learning Summary
             </CardTitle>
           </CardHeader>

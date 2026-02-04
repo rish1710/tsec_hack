@@ -41,8 +41,8 @@ export function SettingsPage({ role }: SettingsPageProps) {
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                 activeTab === tab.id
-                  ? "bg-gradient-to-r from-orange-100 to-orange-50 text-primary"
-                  : "text-muted-foreground hover:text-foreground hover:bg-orange-50/50"
+                  ? "bg-orange-100 text-orange-600"
+                  : "text-gray-500 hover:text-gray-700 hover:bg-orange-50"
               )}
             >
               <Icon className="w-4 h-4" />
@@ -61,8 +61,8 @@ export function SettingsPage({ role }: SettingsPageProps) {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
-                <User className="w-10 h-10 text-primary" />
+              <div className="w-20 h-20 rounded-full bg-orange-100 flex items-center justify-center">
+                <User className="w-10 h-10 text-orange-600" />
               </div>
               <Button variant="outline" className="border-orange-200/50 text-foreground hover:bg-orange-50 bg-white/50">
                 Change Photo
@@ -129,8 +129,8 @@ export function SettingsPage({ role }: SettingsPageProps) {
                   className={cn(
                     "flex items-center gap-2 px-4 py-3 rounded-xl border transition-all",
                     theme === "dark"
-                      ? "border-primary bg-gradient-to-r from-orange-100 to-orange-50 text-primary"
-                      : "border-orange-100/50 bg-white/50 text-muted-foreground hover:border-primary/50"
+                      ? "border-orange-300 bg-orange-100 text-orange-600"
+                      : "border-orange-100 bg-white text-gray-500 hover:border-orange-200"
                   )}
                 >
                   <Moon className="w-5 h-5" />
@@ -141,8 +141,8 @@ export function SettingsPage({ role }: SettingsPageProps) {
                   className={cn(
                     "flex items-center gap-2 px-4 py-3 rounded-xl border transition-all",
                     theme === "light"
-                      ? "border-primary bg-gradient-to-r from-orange-100 to-orange-50 text-primary"
-                      : "border-orange-100/50 bg-white/50 text-muted-foreground hover:border-primary/50"
+                      ? "border-orange-300 bg-orange-100 text-orange-600"
+                      : "border-orange-100 bg-white text-gray-500 hover:border-orange-200"
                   )}
                 >
                   <Sun className="w-5 h-5" />
@@ -153,8 +153,8 @@ export function SettingsPage({ role }: SettingsPageProps) {
                   className={cn(
                     "flex items-center gap-2 px-4 py-3 rounded-xl border transition-all",
                     theme === "system"
-                      ? "border-primary bg-gradient-to-r from-orange-100 to-orange-50 text-primary"
-                      : "border-orange-100/50 bg-white/50 text-muted-foreground hover:border-primary/50"
+                      ? "border-orange-300 bg-orange-100 text-orange-600"
+                      : "border-orange-100 bg-white text-gray-500 hover:border-orange-200"
                   )}
                 >
                   <Monitor className="w-5 h-5" />

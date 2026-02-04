@@ -34,8 +34,8 @@ export default function LiveSessionPage() {
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       {/* Session Status */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-orange-50 text-primary mb-4">
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-orange-600 mb-4">
+          <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
           <span className="text-sm font-medium">Session in Progress</span>
         </div>
         <h1 className="text-2xl font-bold text-foreground">Introduction to Python</h1>
@@ -46,8 +46,8 @@ export default function LiveSessionPage() {
         <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50 mb-3">
-                <Clock className="w-8 h-8 text-primary" />
+              <div className="p-3 rounded-2xl bg-orange-100 mb-3">
+                <Clock className="w-8 h-8 text-orange-600" />
               </div>
               <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
                 {formatTime(seconds)}
@@ -60,8 +60,8 @@ export default function LiveSessionPage() {
         <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50 mb-3">
-                <DollarSign className="w-8 h-8 text-primary" />
+              <div className="p-3 rounded-2xl bg-orange-100 mb-3">
+                <DollarSign className="w-8 h-8 text-orange-600" />
               </div>
               <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
                 Rs. {currentCost}
@@ -78,8 +78,8 @@ export default function LiveSessionPage() {
       <Card className="glass-card">
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
-              <User className="w-8 h-8 text-muted-foreground" />
+            <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center">
+              <User className="w-8 h-8 text-orange-600" />
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-semibold text-foreground">Priya Sharma</h3>

@@ -29,8 +29,8 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-orange-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="relative">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <BookOpen className="w-6 h-6 text-primary" />
+                <div className="p-2 rounded-xl bg-orange-100">
+                  <BookOpen className="w-6 h-6 text-orange-600" />
                 </div>
                 <CardTitle className="text-2xl text-card-foreground">Student</CardTitle>
               </div>
@@ -40,16 +40,16 @@ export default function LandingPage() {
             </CardHeader>
             <CardContent className="relative space-y-4">
               <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <Users className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <Users className="w-5 h-5 text-orange-500" />
                   <span>Conversational AI guidance</span>
                 </li>
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <DollarSign className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <DollarSign className="w-5 h-5 text-orange-500" />
                   <span>Transparent per-minute pricing</span>
                 </li>
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <Clock className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <Clock className="w-5 h-5 text-orange-500" />
                   <span>Stop anytime</span>
                 </li>
               </ul>
@@ -64,8 +64,8 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-orange-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="relative">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <Award className="w-6 h-6 text-primary" />
+                <div className="p-2 rounded-xl bg-orange-100">
+                  <Award className="w-6 h-6 text-orange-600" />
                 </div>
                 <CardTitle className="text-2xl text-card-foreground">Teacher</CardTitle>
               </div>
@@ -75,16 +75,16 @@ export default function LandingPage() {
             </CardHeader>
             <CardContent className="relative space-y-4">
               <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <DollarSign className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <DollarSign className="w-5 h-5 text-orange-500" />
                   <span>Set your own price</span>
                 </li>
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <Star className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <Star className="w-5 h-5 text-orange-500" />
                   <span>Engagement-based bonuses</span>
                 </li>
-                <li className="flex items-center gap-3 text-muted-foreground">
-                  <Scale className="w-5 h-5 text-primary/70" />
+                <li className="flex items-center gap-3 text-gray-600">
+                  <Scale className="w-5 h-5 text-orange-500" />
                   <span>Fair review weighting</span>
                 </li>
               </ul>

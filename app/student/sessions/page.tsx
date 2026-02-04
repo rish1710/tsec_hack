@@ -47,7 +47,7 @@ export default function SessionsPage() {
                   <CardTitle className="text-lg text-foreground">{session.title}</CardTitle>
                   <CardDescription className="text-muted-foreground">with {session.teacher}</CardDescription>
                 </div>
-                <div className="flex items-center gap-1 text-primary">
+                <div className="flex items-center gap-1 text-orange-500">
                   <Star className="w-4 h-4 fill-current" />
                   <span className="text-sm font-medium">{session.rating}</span>
                 </div>

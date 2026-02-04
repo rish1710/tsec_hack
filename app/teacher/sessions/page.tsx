@@ -47,7 +47,7 @@ export default function TeacherSessionsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
               Active Sessions
             </div>
           </CardTitle>
@@ -60,8 +60,8 @@ export default function TeacherSessionsPage() {
               className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50 flex items-center justify-between"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
-                  <User className="w-6 h-6 text-primary" />
+                <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+                  <User className="w-6 h-6 text-orange-600" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">{session.student}</p>
@@ -74,7 +74,7 @@ export default function TeacherSessionsPage() {
                     <Clock className="w-4 h-4" />
                     <span className="text-sm">{session.duration} min</span>
                   </div>
-                  <p className="text-sm font-medium text-primary">Rs. {session.earnings}</p>
+                  <p className="text-sm font-medium text-orange-600">Rs. {session.earnings}</p>
                 </div>
                 <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <Video className="w-4 h-4 mr-2" />
@@ -90,7 +90,7 @@ export default function TeacherSessionsPage() {
       <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <Play className="w-5 h-5 text-primary" />
+            <Play className="w-5 h-5 text-orange-600" />
             Upcoming Sessions
           </CardTitle>
           <CardDescription className="text-muted-foreground">Scheduled for today</CardDescription>

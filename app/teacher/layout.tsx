@@ -35,7 +35,7 @@ export default function TeacherLayout({
               <GraduationCap className="w-6 h-6 text-primary" />
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">Murph</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary font-medium">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 font-medium">
               Teacher
             </span>
           </Link>
@@ -51,10 +51,10 @@ export default function TeacherLayout({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                    "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     (item.href === "/teacher" ? isExactMatch : isActive)
-                      ? "bg-primary/20 text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                      ? "bg-orange-100 text-orange-600"
+                      : "text-gray-500 hover:text-gray-700 hover:bg-orange-50"
                   )}
                 >
                   <Icon className="w-4 h-4" />

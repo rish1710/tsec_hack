@@ -27,13 +27,13 @@ export default function TeacherEarningsPage() {
               <div>
                 <p className="text-sm text-muted-foreground">This Week</p>
                 <p className="text-3xl font-bold text-foreground mt-1">Rs. {totalEarnings.toLocaleString()}</p>
-                <p className="text-sm text-primary mt-1 flex items-center gap-1">
+                <p className="text-sm text-orange-600 mt-1 flex items-center gap-1">
                   <TrendingUp className="w-3 h-3" />
                   +18% from last week
                 </p>
               </div>
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <DollarSign className="w-6 h-6 text-primary" />
+              <div className="p-3 rounded-2xl bg-orange-100">
+                <DollarSign className="w-6 h-6 text-orange-600" />
               </div>
             </div>
           </CardContent>
@@ -47,8 +47,8 @@ export default function TeacherEarningsPage() {
                 <p className="text-3xl font-bold text-foreground mt-1">Rs. {totalBonuses}</p>
                 <p className="text-sm text-muted-foreground mt-1">Based on engagement</p>
               </div>
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <Gift className="w-6 h-6 text-primary" />
+              <div className="p-3 rounded-2xl bg-orange-100">
+                <Gift className="w-6 h-6 text-orange-600" />
               </div>
             </div>
           </CardContent>
@@ -62,8 +62,8 @@ export default function TeacherEarningsPage() {
                 <p className="text-3xl font-bold text-foreground mt-1">31</p>
                 <p className="text-sm text-muted-foreground mt-1">This week</p>
               </div>
-              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <Calendar className="w-6 h-6 text-primary" />
+              <div className="p-3 rounded-2xl bg-orange-100">
+                <Calendar className="w-6 h-6 text-orange-600" />
               </div>
             </div>
           </CardContent>
@@ -85,7 +85,7 @@ export default function TeacherEarningsPage() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-foreground">{day.date}</span>
-                  <span className="text-lg font-bold text-primary">Rs. {day.total.toLocaleString()}</span>
+                  <span className="text-lg font-bold text-orange-600">Rs. {day.total.toLocaleString()}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
@@ -98,7 +98,7 @@ export default function TeacherEarningsPage() {
                   </div>
                   <div>
                     <p className="text-muted-foreground">Bonus</p>
-                    <p className="font-medium text-primary">+Rs. {day.bonus}</p>
+                    <p className="font-medium text-orange-600">+Rs. {day.bonus}</p>
                   </div>
                 </div>
               </div>

@@ -52,8 +52,8 @@ export default function HistoryPage() {
         <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <Clock className="w-5 h-5 text-primary" />
+              <div className="p-2 rounded-xl bg-orange-100">
+                <Clock className="w-5 h-5 text-orange-600" />
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground">{totalMinutes}</p>
@@ -65,8 +65,8 @@ export default function HistoryPage() {
         <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
-                <DollarSign className="w-5 h-5 text-primary" />
+              <div className="p-2 rounded-xl bg-orange-100">
+                <DollarSign className="w-5 h-5 text-orange-600" />
               </div>
               <div>
                 <p className="text-2xl font-bold text-foreground">Rs. {totalSpent}</p>
@@ -99,7 +99,7 @@ export default function HistoryPage() {
                   <Clock className="w-4 h-4" />
                   <span>{session.duration} min</span>
                 </div>
-                <span className="font-medium text-primary">Rs. {session.cost}</span>
+                <span className="font-medium text-orange-600">Rs. {session.cost}</span>
               </div>
             </CardContent>
           </Card>

@@ -33,7 +33,7 @@ export default function TeacherAnalyticsPage() {
         <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <Users className="w-8 h-8 text-primary mb-2" />
+              <Users className="w-8 h-8 text-orange-600 mb-2" />
               <p className="text-2xl font-bold text-foreground">127</p>
               <p className="text-sm text-muted-foreground">Total Students</p>
             </div>
@@ -42,7 +42,7 @@ export default function TeacherAnalyticsPage() {
         <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <Clock className="w-8 h-8 text-primary mb-2" />
+              <Clock className="w-8 h-8 text-orange-600 mb-2" />
               <p className="text-2xl font-bold text-foreground">4,520</p>
               <p className="text-sm text-muted-foreground">Minutes Taught</p>
             </div>
@@ -51,7 +51,7 @@ export default function TeacherAnalyticsPage() {
         <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <Star className="w-8 h-8 text-primary mb-2" />
+              <Star className="w-8 h-8 text-orange-600 mb-2" />
               <p className="text-2xl font-bold text-foreground">4.8</p>
               <p className="text-sm text-muted-foreground">Average Rating</p>
             </div>
@@ -60,7 +60,7 @@ export default function TeacherAnalyticsPage() {
         <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <TrendingUp className="w-8 h-8 text-primary mb-2" />
+              <TrendingUp className="w-8 h-8 text-orange-600 mb-2" />
               <p className="text-2xl font-bold text-foreground">92%</p>
               <p className="text-sm text-muted-foreground">Retention Rate</p>
             </div>
@@ -72,7 +72,7 @@ export default function TeacherAnalyticsPage() {
       <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <BarChart3 className="w-5 h-5 text-primary" />
+            <BarChart3 className="w-5 h-5 text-orange-600" />
             Weekly Performance
           </CardTitle>
           <CardDescription className="text-muted-foreground">Sessions and earnings this week</CardDescription>
@@ -82,9 +82,9 @@ export default function TeacherAnalyticsPage() {
             {weeklyData.map((day) => (
               <div key={day.day} className="flex-1 flex flex-col items-center gap-2">
                 <div className="w-full flex flex-col items-center">
-                  <span className="text-xs text-primary font-medium mb-1">Rs. {day.earnings}</span>
+                  <span className="text-xs text-orange-600 font-medium mb-1">Rs. {day.earnings}</span>
                   <div
-                    className="w-full bg-primary/80 rounded-t-lg transition-all"
+                    className="w-full bg-orange-500 rounded-t-lg transition-all"
                     style={{ height: `${(day.earnings / maxEarnings) * 140}px` }}
                   />
                 </div>
@@ -111,7 +111,7 @@ export default function TeacherAnalyticsPage() {
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-foreground">{topic.topic}</span>
                   <div className="flex items-center gap-1">
-                    <Star className="w-4 h-4 text-primary fill-current" />
+                    <Star className="w-4 h-4 text-orange-500 fill-current" />
                     <span className="text-sm font-medium text-foreground">{topic.rating}</span>
                   </div>
                 </div>
