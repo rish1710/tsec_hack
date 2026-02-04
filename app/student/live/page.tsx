@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { Clock, DollarSign, User, BookOpen, Phone } from "lucide-react"
+import { Clock, DollarSign, User, BookOpen, Phone, RefreshCcw, Shield } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -116,10 +116,21 @@ export default function LiveSessionPage() {
       </Card>
 
       {/* Transparency Notice */}
-      <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
-        <p className="text-sm text-muted-foreground text-center">
-          You are in control. End the session anytime and only pay for the minutes used.
-        </p>
+      <div className="space-y-3">
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
+          <RefreshCcw className="w-5 h-5 text-orange-500 mt-0.5 shrink-0" />
+          <div>
+            <p className="text-sm font-medium text-gray-700">Automatic Refund Guarantee</p>
+            <p className="text-xs text-muted-foreground">End anytime - unused prepaid time is automatically refunded.</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-gradient-to-br from-green-50/80 to-white/80 border border-green-100/50">
+          <Shield className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+          <div>
+            <p className="text-sm font-medium text-gray-700">No Pressure Rating</p>
+            <p className="text-xs text-muted-foreground">Your review only counts based on your actual engagement with the content.</p>
+          </div>
+        </div>
       </div>
 
       {/* End Session Button */}
