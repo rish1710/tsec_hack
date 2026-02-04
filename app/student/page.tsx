@@ -1,66 +1,17 @@
 "use client"
 
 import React from "react"
-
-import { useState } from "react"
 import Link from "next/link"
-import { Send, Play, Clock, BookOpen, ArrowRight } from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Play, Clock, ArrowRight } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { MurphChatbot } from "@/components/murph-chatbot"
 
 export default function StudentDashboard() {
-  const [message, setMessage] = useState("")
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // UI only - no backend logic
-    setMessage("")
-  }
-
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-      {/* Chat Interface */}
-      <Card className="glass-card">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-foreground">
-            <div className="p-2 rounded-xl bg-orange-100">
-              <BookOpen className="w-5 h-5 text-orange-600" />
-            </div>
-            Ask Murph
-          </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            Tell me what you want to learn today, and I will find the perfect session for you.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="min-h-[200px] mb-4 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-orange-100">
-                <BookOpen className="w-4 h-4 text-orange-600" />
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-foreground">Murph</p>
-                <p className="text-muted-foreground">
-                  {"Hi there! I'm Murph, your learning assistant. What would you like to learn today? I can help you find teachers for subjects like mathematics, programming, languages, music, and more."}
-                </p>
-              </div>
-            </div>
-          </div>
-          <form onSubmit={handleSubmit} className="flex gap-2">
-            <Input
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="What do you want to learn today?"
-              className="flex-1 bg-white/80 border-orange-100/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary"
-            />
-            <Button type="submit" size="icon" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Send className="w-4 h-4" />
-              <span className="sr-only">Send message</span>
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+      {/* Murph Chatbot */}
+      <MurphChatbot />
 
       {/* Dashboard Cards */}
       <div className="grid md:grid-cols-2 gap-6">
