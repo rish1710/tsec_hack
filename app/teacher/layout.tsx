@@ -1,11 +1,11 @@
 "use client"
 
 import React from "react"
-
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { GraduationCap, LayoutDashboard, Video, DollarSign, BarChart3, Settings } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { GraduationCap, LayoutDashboard, Video, DollarSign, BarChart3, Settings, User } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useUser } from "@/contexts/user-context"
 
 const navItems = [
   { href: "/teacher", label: "Dashboard", icon: LayoutDashboard },
@@ -21,6 +21,32 @@ export default function TeacherLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const { user, isLoading } = useUser()
+
+  // Skip auth check for login page
+  const isLoginPage = pathname === "/teacher/login"
+
+  // Redirect to login if not authenticated (except on login page)
+  React.useEffect(() => {
+    if (!isLoading && !user && !isLoginPage) {
+      router.push("/teacher/login")
+    }
+  }, [user, isLoading, isLoginPage, router])
+
+  // Show nothing while checking auth (except on login page)
+  if (!isLoginPage && (isLoading || !user)) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50 flex items-center justify-center">
+        <div className="animate-pulse text-orange-600">Loading...</div>
+      </div>
+    )
+  }
+
+  // Render only children for login page (no header/nav)
+  if (isLoginPage) {
+    return <>{children}</>
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50">
@@ -63,6 +89,16 @@ export default function TeacherLayout({
               )
             })}
           </nav>
+
+          {/* User Info */}
+          {user && (
+            <Link href="/teacher/settings" className="hidden md:flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-orange-50 transition-all">
+              <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+                <User className="w-4 h-4 text-orange-600" />
+              </div>
+              <span className="text-sm font-medium text-gray-700">{user.firstName || user.email.split("@")[0]}</span>
+            </Link>
+          )}
         </div>
       </header>
 

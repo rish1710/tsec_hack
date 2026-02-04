@@ -1,13 +1,15 @@
 "use client"
 
-import { useState } from "react"
-import { User, Palette, Bell, Moon, Sun, Monitor } from "lucide-react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { User, Palette, Bell, Moon, Sun, Monitor, LogOut } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
+import { useUser } from "@/contexts/user-context"
 
 const tabs = [
   { id: "profile", label: "Profile", icon: User },
@@ -20,8 +22,39 @@ interface SettingsPageProps {
 }
 
 export function SettingsPage({ role }: SettingsPageProps) {
+  const router = useRouter()
+  const { user, setUser, logout } = useUser()
   const [activeTab, setActiveTab] = useState("profile")
-  const [theme, setTheme] = useState<"dark" | "light" | "system">("dark")
+  const [theme, setTheme] = useState<"dark" | "light" | "system">("light")
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [email, setEmail] = useState("")
+
+  useEffect(() => {
+    if (user) {
+      setFirstName(user.firstName || "")
+      setLastName(user.lastName || "")
+      setEmail(user.email || "")
+    }
+  }, [user])
+
+  const handleSaveChanges = () => {
+    if (user) {
+      const updatedUser = {
+        ...user,
+        firstName,
+        lastName,
+        email,
+      }
+      setUser(updatedUser)
+      localStorage.setItem("murph_user", JSON.stringify(updatedUser))
+    }
+  }
+
+  const handleLogout = () => {
+    logout()
+    router.push("/")
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
@@ -73,7 +106,9 @@ export function SettingsPage({ role }: SettingsPageProps) {
                 <Label htmlFor="firstName" className="text-foreground">First Name</Label>
                 <Input
                   id="firstName"
-                  defaultValue={role === "teacher" ? "Priya" : "Vikram"}
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="Enter your first name"
                   className="bg-white/80 border-orange-100/50 text-foreground"
                 />
               </div>
@@ -81,7 +116,9 @@ export function SettingsPage({ role }: SettingsPageProps) {
                 <Label htmlFor="lastName" className="text-foreground">Last Name</Label>
                 <Input
                   id="lastName"
-                  defaultValue={role === "teacher" ? "Sharma" : "Singh"}
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="Enter your last name"
                   className="bg-white/80 border-orange-100/50 text-foreground"
                 />
               </div>
@@ -91,9 +128,12 @@ export function SettingsPage({ role }: SettingsPageProps) {
               <Input
                 id="email"
                 type="email"
-                defaultValue={role === "teacher" ? "priya@example.com" : "vikram@example.com"}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="bg-white/80 border-orange-100/50 text-foreground"
+                disabled
               />
+              <p className="text-xs text-muted-foreground">Email cannot be changed</p>
             </div>
             {role === "teacher" && (
               <div className="space-y-2">
@@ -106,9 +146,15 @@ export function SettingsPage({ role }: SettingsPageProps) {
                 />
               </div>
             )}
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-              Save Changes
-            </Button>
+            <div className="flex gap-3">
+              <Button onClick={handleSaveChanges} className="bg-orange-500 hover:bg-orange-600 text-white">
+                Save Changes
+              </Button>
+              <Button onClick={handleLogout} variant="outline" className="border-red-200 text-red-600 hover:bg-red-50">
+                <LogOut className="w-4 h-4 mr-2" />
+                Logout
+              </Button>
+            </div>
           </CardContent>
         </Card>
       )}

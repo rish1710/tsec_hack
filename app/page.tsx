@@ -53,8 +53,8 @@ export default function LandingPage() {
                   <span>Stop anytime</span>
                 </li>
               </ul>
-              <Button asChild className="w-full mt-4 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
-                <Link href="/student">Continue as Student</Link>
+              <Button asChild className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200/50">
+                <Link href="/student/login">Continue as Student</Link>
               </Button>
             </CardContent>
           </Card>
@@ -88,8 +88,8 @@ export default function LandingPage() {
                   <span>Fair review weighting</span>
                 </li>
               </ul>
-              <Button asChild className="w-full mt-4 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25">
-                <Link href="/teacher">Continue as Teacher</Link>
+              <Button asChild className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200/50">
+                <Link href="/teacher/login">Continue as Teacher</Link>
               </Button>
             </CardContent>
           </Card>
