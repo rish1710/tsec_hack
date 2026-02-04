@@ -43,7 +43,7 @@ export default function TeacherSessionsPage() {
       </div>
 
       {/* Active Sessions */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <div className="flex items-center gap-2">
@@ -57,10 +57,10 @@ export default function TeacherSessionsPage() {
           {activeSessions.map((session) => (
             <div
               key={session.id}
-              className="p-4 rounded-xl bg-secondary/30 border border-border/50 flex items-center justify-between"
+              className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50 flex items-center justify-between"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
                   <User className="w-6 h-6 text-primary" />
                 </div>
                 <div>
@@ -87,7 +87,7 @@ export default function TeacherSessionsPage() {
       </Card>
 
       {/* Upcoming Sessions */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <Play className="w-5 h-5 text-primary" />
@@ -99,10 +99,10 @@ export default function TeacherSessionsPage() {
           {upcomingSessions.map((session) => (
             <div
               key={session.id}
-              className="p-4 rounded-xl bg-secondary/30 border border-border/50 flex items-center justify-between"
+              className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50 flex items-center justify-between"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-orange-100/80 flex items-center justify-center">
                   <User className="w-6 h-6 text-muted-foreground" />
                 </div>
                 <div>

@@ -76,7 +76,7 @@ export default function TeacherDashboard() {
         {stats.map((stat) => {
           const Icon = stat.icon
           return (
-            <Card key={stat.title} className="border-border/50 bg-card/50 backdrop-blur-sm">
+            <Card key={stat.title} className="glass-card hover:shadow-xl hover:shadow-orange-200/20 transition-all">
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between">
                   <div>
@@ -87,7 +87,7 @@ export default function TeacherDashboard() {
                       {stat.change}
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-primary/10">
+                  <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
                     <Icon className="w-6 h-6 text-primary" />
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export default function TeacherDashboard() {
       </div>
 
       {/* Review Insights Section */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <Star className="w-5 h-5 text-primary" />
@@ -113,21 +113,21 @@ export default function TeacherDashboard() {
             <div
               key={review.id}
               className={cn(
-                "p-4 rounded-xl border transition-all",
+                "p-4 rounded-2xl border transition-all",
                 review.credibility === "high"
-                  ? "bg-secondary/30 border-border/50"
-                  : "bg-secondary/10 border-border/30 opacity-60"
+                  ? "bg-gradient-to-br from-orange-50/80 to-white/80 border-orange-100/50"
+                  : "bg-white/30 border-orange-100/30 opacity-60"
               )}
             >
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-foreground">{review.student}</span>
                   {review.credibility === "high" ? (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-gradient-to-r from-orange-100 to-orange-50 text-primary">
                       Verified Learner
                     </span>
                   ) : (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground flex items-center gap-1">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100/80 text-muted-foreground flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       Low weight
                     </span>

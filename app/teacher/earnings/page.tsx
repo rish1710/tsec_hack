@@ -21,7 +21,7 @@ export default function TeacherEarningsPage() {
 
       {/* Summary Cards */}
       <div className="grid md:grid-cols-3 gap-4">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex items-start justify-between">
               <div>
@@ -32,14 +32,14 @@ export default function TeacherEarningsPage() {
                   +18% from last week
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-primary/10">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <DollarSign className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex items-start justify-between">
               <div>
@@ -47,14 +47,14 @@ export default function TeacherEarningsPage() {
                 <p className="text-3xl font-bold text-foreground mt-1">Rs. {totalBonuses}</p>
                 <p className="text-sm text-muted-foreground mt-1">Based on engagement</p>
               </div>
-              <div className="p-3 rounded-xl bg-primary/10">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <Gift className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex items-start justify-between">
               <div>
@@ -62,7 +62,7 @@ export default function TeacherEarningsPage() {
                 <p className="text-3xl font-bold text-foreground mt-1">31</p>
                 <p className="text-sm text-muted-foreground mt-1">This week</p>
               </div>
-              <div className="p-3 rounded-xl bg-primary/10">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <Calendar className="w-6 h-6 text-primary" />
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function TeacherEarningsPage() {
       </div>
 
       {/* Earnings History */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
         <CardHeader>
           <CardTitle className="text-foreground">Earnings History</CardTitle>
           <CardDescription className="text-muted-foreground">Daily breakdown of your earnings</CardDescription>
@@ -81,7 +81,7 @@ export default function TeacherEarningsPage() {
             {earningsHistory.map((day, index) => (
               <div
                 key={index}
-                className="p-4 rounded-xl bg-secondary/30 border border-border/50"
+                className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-foreground">{day.date}</span>

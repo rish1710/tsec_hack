@@ -49,10 +49,10 @@ export default function HistoryPage() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 gap-4">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
+              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <Clock className="w-5 h-5 text-primary" />
               </div>
               <div>
@@ -62,10 +62,10 @@ export default function HistoryPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
+              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <DollarSign className="w-5 h-5 text-primary" />
               </div>
               <div>
@@ -80,7 +80,7 @@ export default function HistoryPage() {
       {/* Session List */}
       <div className="space-y-4">
         {sessionHistory.map((session) => (
-          <Card key={session.id} className="border-border/50 bg-card/50 backdrop-blur-sm">
+          <Card key={session.id} className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
             <CardHeader className="pb-2">
               <div className="flex items-start justify-between">
                 <div>

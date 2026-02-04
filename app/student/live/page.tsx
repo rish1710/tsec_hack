@@ -34,7 +34,7 @@ export default function LiveSessionPage() {
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       {/* Session Status */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary mb-4">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-orange-50 text-primary mb-4">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-sm font-medium">Session in Progress</span>
         </div>
@@ -43,10 +43,10 @@ export default function LiveSessionPage() {
 
       {/* Timer and Cost Display */}
       <div className="grid grid-cols-2 gap-4">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-xl bg-primary/10 mb-3">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50 mb-3">
                 <Clock className="w-8 h-8 text-primary" />
               </div>
               <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
@@ -57,10 +57,10 @@ export default function LiveSessionPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-xl bg-primary/10 mb-3">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50 mb-3">
                 <DollarSign className="w-8 h-8 text-primary" />
               </div>
               <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
@@ -75,10 +75,10 @@ export default function LiveSessionPage() {
       </div>
 
       {/* Teacher Info */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-secondary/50 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
               <User className="w-8 h-8 text-muted-foreground" />
             </div>
             <div className="flex-1">
@@ -94,21 +94,21 @@ export default function LiveSessionPage() {
       </Card>
 
       {/* Topic Card */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardContent className="pt-6">
           <h3 className="text-sm font-medium text-muted-foreground mb-2">Current Topic</h3>
           <p className="text-foreground">Variables, Data Types, and Basic Operations in Python</p>
           <div className="flex flex-wrap gap-2 mt-3">
-            <span className="text-xs px-2 py-1 rounded-full bg-secondary/50 text-muted-foreground">
+            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
               Variables
             </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-secondary/50 text-muted-foreground">
+            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
               Strings
             </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-secondary/50 text-muted-foreground">
+            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
               Numbers
             </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-secondary/50 text-muted-foreground">
+            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
               Lists
             </span>
           </div>
@@ -116,7 +116,7 @@ export default function LiveSessionPage() {
       </Card>
 
       {/* Transparency Notice */}
-      <div className="p-4 rounded-xl bg-secondary/30 border border-border/50">
+      <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
         <p className="text-sm text-muted-foreground text-center">
           You are in control. End the session anytime and only pay for the minutes used.
         </p>

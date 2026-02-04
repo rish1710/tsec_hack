@@ -21,10 +21,10 @@ export default function StudentDashboard() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
       {/* Chat Interface */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <div className="p-2 rounded-lg bg-primary/10">
+            <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
               <BookOpen className="w-5 h-5 text-primary" />
             </div>
             Ask Murph
@@ -34,9 +34,9 @@ export default function StudentDashboard() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="min-h-[200px] mb-4 p-4 rounded-xl bg-secondary/30 border border-border/50">
+          <div className="min-h-[200px] mb-4 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-full bg-primary/20">
+              <div className="p-2 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50">
                 <BookOpen className="w-4 h-4 text-primary" />
               </div>
               <div className="space-y-1">
@@ -52,7 +52,7 @@ export default function StudentDashboard() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="What do you want to learn today?"
-              className="flex-1 bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary"
+              className="flex-1 bg-white/80 border-orange-100/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary"
             />
             <Button type="submit" size="icon" className="bg-primary text-primary-foreground hover:bg-primary/90">
               <Send className="w-4 h-4" />
@@ -65,7 +65,7 @@ export default function StudentDashboard() {
       {/* Dashboard Cards */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Active Session Card */}
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm group hover:border-primary/30 transition-all">
+        <Card className="glass-card group hover:shadow-xl hover:shadow-orange-200/20 transition-all">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-foreground">
               <Play className="w-5 h-5 text-primary" />
@@ -74,7 +74,7 @@ export default function StudentDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-secondary/30 border border-border/50">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-foreground">Introduction to Python</span>
                   <span className="text-xs text-primary font-medium px-2 py-1 rounded-full bg-primary/10">
@@ -90,7 +90,7 @@ export default function StudentDashboard() {
                   <span className="text-sm font-medium text-primary">Rs. 60</span>
                 </div>
               </div>
-              <Button asChild variant="outline" className="w-full border-border/50 text-foreground hover:bg-secondary/50 hover:text-foreground bg-transparent">
+              <Button asChild variant="outline" className="w-full border-orange-200/50 text-foreground hover:bg-orange-50 hover:text-foreground bg-white/50">
                 <Link href="/student/live" className="flex items-center justify-center gap-2">
                   Join Session
                   <ArrowRight className="w-4 h-4" />
@@ -101,7 +101,7 @@ export default function StudentDashboard() {
         </Card>
 
         {/* Last Learning Summary Card */}
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm group hover:border-primary/30 transition-all">
+        <Card className="glass-card group hover:shadow-xl hover:shadow-orange-200/20 transition-all">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-foreground">
               <Clock className="w-5 h-5 text-primary" />
@@ -110,7 +110,7 @@ export default function StudentDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-secondary/30 border border-border/50">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-medium text-foreground">React Fundamentals</span>
                   <span className="text-xs text-muted-foreground">Yesterday</span>

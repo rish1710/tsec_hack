@@ -30,7 +30,7 @@ export default function TeacherAnalyticsPage() {
 
       {/* Overview Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
               <Users className="w-8 h-8 text-primary mb-2" />
@@ -39,7 +39,7 @@ export default function TeacherAnalyticsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
               <Clock className="w-8 h-8 text-primary mb-2" />
@@ -48,7 +48,7 @@ export default function TeacherAnalyticsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
               <Star className="w-8 h-8 text-primary mb-2" />
@@ -57,7 +57,7 @@ export default function TeacherAnalyticsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
               <TrendingUp className="w-8 h-8 text-primary mb-2" />
@@ -69,7 +69,7 @@ export default function TeacherAnalyticsPage() {
       </div>
 
       {/* Weekly Chart */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
             <BarChart3 className="w-5 h-5 text-primary" />
@@ -96,7 +96,7 @@ export default function TeacherAnalyticsPage() {
       </Card>
 
       {/* Topic Performance */}
-      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+      <Card className="glass-card hover:shadow-lg hover:shadow-orange-200/20 transition-all">
         <CardHeader>
           <CardTitle className="text-foreground">Topic Performance</CardTitle>
           <CardDescription className="text-muted-foreground">How your different topics are performing</CardDescription>
@@ -106,7 +106,7 @@ export default function TeacherAnalyticsPage() {
             {topicStats.map((topic) => (
               <div
                 key={topic.topic}
-                className="p-4 rounded-xl bg-secondary/30 border border-border/50"
+                className="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-foreground">{topic.topic}</span>

@@ -40,7 +40,7 @@ export default function SessionsPage() {
 
       <div className="space-y-4">
         {availableSessions.map((session) => (
-          <Card key={session.id} className="border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/30 transition-all">
+          <Card key={session.id} className="glass-card hover:shadow-xl hover:shadow-orange-200/20 transition-all">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div>
@@ -56,7 +56,7 @@ export default function SessionsPage() {
             <CardContent>
               <div className="flex flex-wrap gap-2 mb-4">
                 {session.topics.map((topic) => (
-                  <span key={topic} className="text-xs px-2 py-1 rounded-full bg-secondary/50 text-muted-foreground">
+                  <span key={topic} className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
                     {topic}
                   </span>
                 ))}
