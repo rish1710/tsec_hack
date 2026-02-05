@@ -1,12 +1,17 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { UserProvider } from '@/contexts/user-context'
+import NeonCursor from '@/components/neon-cursor'
 import './globals.css'
+// Global theme refresh trigger
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: 'swap',
+  variable: '--font-inter'
+});
 
 export const metadata: Metadata = {
   title: 'Murph - Learn by the Minute',
@@ -38,7 +43,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans antialiased`}>
+      <body className={`${inter.className} antialiased relative`}>
+        {/* Global Immersive Video Background */}
+        <video
+          className="fixed inset-0 w-full h-full object-cover -z-10 mix-blend-multiply opacity-[0.8]"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src="/light_framer_background.mp4" type="video/mp4" />
+        </video>
+
+        <NeonCursor />
+
         <UserProvider>
           {children}
         </UserProvider>

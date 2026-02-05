@@ -15,7 +15,9 @@ interface User {
 interface UserContextType {
   user: User | null
   setUser: (user: User | null) => void
-  login: (email: string, password: string, role: "student" | "teacher") => Promise<boolean>
+  updateUserPhoto: (photoBase64: string) => void
+  login: (email: string, password: string, role: "student" | "teacher", name?: string) => Promise<boolean>
+  signup: (firstName: string, lastName: string, email: string, password: string, role: "student" | "teacher") => Promise<boolean>
   logout: () => void
   isLoading: boolean
 }
@@ -35,19 +37,47 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setIsLoading(false)
   }, [])
 
-  const login = async (email: string, password: string, role: "student" | "teacher"): Promise<boolean> => {
+  const login = async (email: string, password: string, role: "student" | "teacher", name?: string): Promise<boolean> => {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 800))
-    
-    // For demo purposes, accept any email/password
+
+    // Check localStorage for registered users first
+    const registeredUsersStr = localStorage.getItem("murph_registered_users")
+    const registeredUsers = registeredUsersStr ? JSON.parse(registeredUsersStr) : []
+
+    const matchedUser = registeredUsers.find((u: any) => u.email === email && u.role === role)
+
+    const newUser: User = {
+      id: matchedUser?.id || Math.random().toString(36).substr(2, 9),
+      email: matchedUser?.email || email,
+      firstName: matchedUser?.firstName || name || email.split("@")[0].charAt(0).toUpperCase() + email.split("@")[0].slice(1),
+      lastName: matchedUser?.lastName || "",
+      role,
+      avatar: matchedUser?.avatar
+    }
+
+    setUser(newUser)
+    localStorage.setItem("murph_user", JSON.stringify(newUser))
+    return true
+  }
+
+  const signup = async (firstName: string, lastName: string, email: string, password: string, role: "student" | "teacher"): Promise<boolean> => {
+    await new Promise(resolve => setTimeout(resolve, 800))
+
     const newUser: User = {
       id: Math.random().toString(36).substr(2, 9),
       email,
-      firstName: email.split("@")[0].charAt(0).toUpperCase() + email.split("@")[0].slice(1),
-      lastName: "",
-      role,
+      firstName,
+      lastName,
+      role
     }
-    
+
+    // Persist to "database"
+    const registeredUsersStr = localStorage.getItem("murph_registered_users")
+    const registeredUsers = registeredUsersStr ? JSON.parse(registeredUsersStr) : []
+    registeredUsers.push({ ...newUser, password })
+    localStorage.setItem("murph_registered_users", JSON.stringify(registeredUsers))
+
     setUser(newUser)
     localStorage.setItem("murph_user", JSON.stringify(newUser))
     return true
@@ -58,8 +88,30 @@ export function UserProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("murph_user")
   }
 
+  const updateUserPhoto = (photoBase64: string) => {
+    if (user) {
+      const updatedUser = {
+        ...user,
+        avatar: photoBase64,
+      }
+      setUser(updatedUser)
+      localStorage.setItem("murph_user", JSON.stringify(updatedUser))
+
+      // Also update in registered users
+      const registeredUsersStr = localStorage.getItem("murph_registered_users")
+      if (registeredUsersStr) {
+        const registeredUsers = JSON.parse(registeredUsersStr)
+        const userIndex = registeredUsers.findIndex((u: any) => u.id === user.id)
+        if (userIndex !== -1) {
+          registeredUsers[userIndex].avatar = photoBase64
+          localStorage.setItem("murph_registered_users", JSON.stringify(registeredUsers))
+        }
+      }
+    }
+  }
+
   return (
-    <UserContext.Provider value={{ user, setUser, login, logout, isLoading }}>
+    <UserContext.Provider value={{ user, setUser, updateUserPhoto, login, signup, logout, isLoading }}>
       {children}
     </UserContext.Provider>
   )

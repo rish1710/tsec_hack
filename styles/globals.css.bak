@@ -119,7 +119,174 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+    position: relative;
   }
+
+  /* Global Background Image for All Pages */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  [role="tab"] {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Smooth transitions for cards and containers */
+  .glass-card,
+  [class*="card"],
+  [class*="Card"] {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Smooth hover effects */
+  button:hover,
+  a:hover,
+  [role="button"]:hover,
+  [role="tab"]:hover {
+    @apply transform;
+  }
+
+  /* Smooth focus states */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  /* Smooth tab transitions */
+  [role="tabpanel"] {
+    @apply transition-opacity duration-300 ease-in-out;
+  }
+
+  /* Smooth scale animations */
+  .hover\:scale-105:hover {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  /* Smooth shadow transitions */
+  .hover\:shadow-xl:hover,
+  .hover\:shadow-lg:hover {
+    @apply transition-shadow duration-300 ease-in-out;
+  }
+
+  /* Custom Orange Button Shadows (Design System) */
+  .btn-shadow-orange {
+    box-shadow: 0 6px 20px rgba(255, 122, 0, 0.25);
+  }
+
+  .btn-shadow-orange-hover {
+    box-shadow: 0 8px 26px rgba(255, 122, 0, 0.35);
+  }
+
+  /* Primary Orange Button (Pill Shape) */
+  .btn-primary-orange {
+    @apply h-12 px-8 rounded-full bg-orange-500 text-white text-sm font-semibold;
+    box-shadow: 0 6px 20px rgba(255, 122, 0, 0.25);
+    transition: all 200ms ease;
+  }
+
+  .btn-primary-orange:hover {
+    @apply bg-orange-400;
+    box-shadow: 0 8px 26px rgba(255, 122, 0, 0.35);
+  }
+
+  /* Secondary Orange Button (Outline) */
+  .btn-secondary-orange {
+    @apply h-12 px-8 rounded-full bg-white text-orange-500 text-sm font-semibold;
+    border: 1.5px solid #FF7A00;
+    transition: all 200ms ease;
+  }
+
+  .btn-secondary-orange:hover {
+    @apply bg-orange-50;
+  }
+}
+
+/* ===== BLUE THEME DESIGN SYSTEM ===== */
+
+/* Primary Blue Button (Electric Blue Gradient) */
+.btn-primary-blue {
+  height: 3rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-radius: 9999px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #00D9FF 0%, #0EA5E9 100%);
+  box-shadow: 0 6px 20px rgba(0, 217, 255, 0.3);
+  transition: all 300ms ease-out;
+}
+
+.btn-primary-blue:hover {
+  box-shadow: 0 8px 26px rgba(0, 217, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Secondary Blue Button (Outline) */
+.btn-secondary-blue {
+  height: 3rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #22D3EE;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1.5px solid rgba(0, 217, 255, 0.5);
+  transition: all 300ms ease-out;
+}
+
+.btn-secondary-blue:hover {
+  background-color: rgba(6, 182, 212, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 217, 255, 0.2);
+}
+
+/* Dark Glassmorphism Card */
+.glass-card-dark {
+  backdrop-filter: blur(16px);
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* Blue Glow Effect */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.glow-blue-hover:hover {
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.4);
+}
 }

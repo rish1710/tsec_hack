@@ -8,10 +8,38 @@ import { Button } from "@/components/ui/button"
 
 export default function LiveSessionPage() {
   const router = useRouter()
-  const [seconds, setSeconds] = useState(720) // Start at 12 minutes
+  const [seconds, setSeconds] = useState(0) // Start at 0 for demo logic
+  const [sessionId, setSessionId] = useState<string | null>(null)
   const pricePerMinute = 5
 
   useEffect(() => {
+    // START SESSION ON MOUNT
+    const startSession = async () => {
+      try {
+        const res = await fetch("http://127.0.0.1:8000/session/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: "demo_user",
+            module_id: "demo_module"
+          }),
+        })
+
+        type SessionStartResponse = {
+          session_id: string
+          start_time: string
+        }
+
+        const data: SessionStartResponse = await res.json()
+        setSessionId(data.session_id)
+        console.log("Session Started:", data.session_id)
+      } catch (err) {
+        console.error("Failed to start session:", err)
+      }
+    }
+
+    startSession()
+
     const interval = setInterval(() => {
       setSeconds((s) => s + 1)
     }, 1000)
@@ -27,46 +55,52 @@ export default function LiveSessionPage() {
   const currentCost = Math.floor(seconds / 60) * pricePerMinute
 
   const handleEndSession = () => {
-    router.push("/student")
+    if (sessionId) {
+      // Redirect to summary with session ID to trigger processing there
+      router.push(`/student/summary?sessionId=${sessionId}`)
+    } else {
+      // Fallback if session didn't start properly
+      router.push("/student")
+    }
   }
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
       {/* Session Status */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-orange-600 mb-4">
-          <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-          <span className="text-sm font-medium">Session in Progress</span>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 mb-4">
+          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+          <span className="text-sm font-medium">session in progress</span>
         </div>
-        <h1 className="text-2xl font-bold text-foreground">Introduction to Python</h1>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">introduction to python</h1>
       </div>
 
       {/* Timer and Cost Display */}
       <div className="grid grid-cols-2 gap-4">
-        <Card className="glass-card">
+        <Card className="bg-white border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 rounded-[24px]">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-2xl bg-orange-100 mb-3">
-                <Clock className="w-8 h-8 text-orange-600" />
+              <div className="p-3 rounded-2xl bg-blue-50 border border-blue-100 mb-3">
+                <Clock className="w-8 h-8 text-blue-500" />
               </div>
-              <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
+              <p className="text-4xl font-bold text-slate-900 font-mono tracking-wider tabular-nums">
                 {formatTime(seconds)}
               </p>
-              <p className="text-sm text-muted-foreground mt-1">Session Duration</p>
+              <p className="text-sm text-slate-500 mt-1">session duration</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="glass-card">
+        <Card className="bg-white border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 rounded-[24px]">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center">
-              <div className="p-3 rounded-2xl bg-orange-100 mb-3">
-                <DollarSign className="w-8 h-8 text-orange-600" />
+              <div className="p-3 rounded-2xl bg-blue-50 border border-blue-100 mb-3">
+                <DollarSign className="w-8 h-8 text-blue-500" />
               </div>
-              <p className="text-4xl font-bold text-foreground font-mono tracking-wider">
+              <p className="text-4xl font-bold text-slate-900 font-mono tracking-wider tabular-nums">
                 Rs. {currentCost}
               </p>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-slate-500 mt-1">
                 @ Rs. {pricePerMinute}/min
               </p>
             </div>
@@ -75,16 +109,16 @@ export default function LiveSessionPage() {
       </div>
 
       {/* Teacher Info */}
-      <Card className="glass-card">
+      <Card className="bg-white border-slate-200 rounded-[24px]">
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center">
-              <User className="w-8 h-8 text-orange-600" />
+            <div className="w-16 h-16 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center">
+              <User className="w-8 h-8 text-blue-500" />
             </div>
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-foreground">Priya Sharma</h3>
-              <p className="text-muted-foreground">Python Expert</p>
-              <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
+              <h3 className="text-lg font-semibold text-slate-900">your instructor</h3>
+              <p className="text-slate-500">python expert</p>
+              <div className="flex items-center gap-2 mt-1 text-sm text-slate-400 font-medium">
                 <BookOpen className="w-4 h-4" />
                 <span>500+ sessions completed</span>
               </div>
@@ -94,53 +128,46 @@ export default function LiveSessionPage() {
       </Card>
 
       {/* Topic Card */}
-      <Card className="glass-card">
+      <Card className="bg-white border-slate-200 rounded-[24px]">
         <CardContent className="pt-6">
-          <h3 className="text-sm font-medium text-muted-foreground mb-2">Current Topic</h3>
-          <p className="text-foreground">Variables, Data Types, and Basic Operations in Python</p>
+          <h3 className="text-sm font-bold text-slate-500 mb-2 uppercase tracking-wide">current topic</h3>
+          <p className="text-slate-900 font-medium tracking-tight">variables, data types, and basic operations in python</p>
           <div className="flex flex-wrap gap-2 mt-3">
-            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
-              Variables
-            </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
-              Strings
-            </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
-              Numbers
-            </span>
-            <span className="text-xs px-2 py-1 rounded-full bg-orange-100/80 text-foreground">
-              Lists
-            </span>
+            {["variables", "strings", "numbers", "lists"].map(tag => (
+              <span key={tag} className="text-[11px] px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 font-bold uppercase tracking-widest">
+                {tag}
+              </span>
+            ))}
           </div>
         </CardContent>
       </Card>
 
       {/* Transparency Notice */}
       <div className="space-y-3">
-        <div className="flex items-start gap-3 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50">
-          <RefreshCcw className="w-5 h-5 text-orange-500 mt-0.5 shrink-0" />
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+          <RefreshCcw className="w-5 h-5 text-blue-500 mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-medium text-gray-700">Automatic Refund Guarantee</p>
-            <p className="text-xs text-muted-foreground">End anytime - unused prepaid time is automatically refunded.</p>
+            <p className="text-sm font-bold text-slate-900 transition-colors">automatic refund guarantee</p>
+            <p className="text-xs text-slate-500 font-medium">end anytime - unused prepaid time is automatically refunded.</p>
           </div>
         </div>
-        <div className="flex items-start gap-3 p-4 rounded-2xl bg-gradient-to-br from-green-50/80 to-white/80 border border-green-100/50">
-          <Shield className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-500/10 backdrop-blur-md shadow-sm">
+          <Shield className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-medium text-gray-700">No Pressure Rating</p>
-            <p className="text-xs text-muted-foreground">Your review only counts based on your actual engagement with the content.</p>
+            <p className="text-sm font-bold text-slate-900 transition-colors">no pressure rating</p>
+            <p className="text-xs text-emerald-700/80 font-medium">your review only counts based on your actual engagement with the content.</p>
           </div>
         </div>
       </div>
 
       {/* End Session Button */}
-      <Button 
+      <Button
         onClick={handleEndSession}
         size="lg"
-        className="w-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
+        className="w-full bg-red-600 hover:bg-red-500 text-white font-bold rounded-full h-14 shadow-[0_8px_20px_rgba(220,38,38,0.3)] hover:shadow-[0_12px_24px_rgba(220,38,38,0.4)] transition-all duration-300 transform active:scale-[0.98]"
       >
         <Phone className="w-5 h-5 mr-2 rotate-[135deg]" />
-        End Session
+        end session
       </Button>
     </div>
   )

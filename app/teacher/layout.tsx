@@ -3,16 +3,23 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { GraduationCap, LayoutDashboard, Video, DollarSign, BarChart3, Settings, User } from "lucide-react"
+import { LayoutDashboard, DollarSign, BarChart3, Settings, User } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useUser } from "@/contexts/user-context"
+import { Logo } from "@/components/logo"
+import { PageTransition } from "@/components/page-transition"
+import { DM_Sans } from "next/font/google"
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["700"],
+})
 
 const navItems = [
-  { href: "/teacher", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/teacher/sessions", label: "Sessions", icon: Video },
-  { href: "/teacher/earnings", label: "Earnings", icon: DollarSign },
-  { href: "/teacher/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/teacher/settings", label: "Settings", icon: Settings },
+  { href: "/teacher", label: "dashboard", icon: LayoutDashboard },
+  { href: "/teacher/earnings", label: "earnings", icon: DollarSign },
+  { href: "/teacher/analytics", label: "analytics", icon: BarChart3 },
+  { href: "/teacher/settings", label: "settings", icon: Settings },
 ]
 
 export default function TeacherLayout({
@@ -22,7 +29,7 @@ export default function TeacherLayout({
 }) {
   const pathname = usePathname()
   const router = useRouter()
-  const { user, isLoading } = useUser()
+  const { user, logout, isLoading } = useUser()
 
   // Skip auth check for login page
   const isLoginPage = pathname === "/teacher/login"
@@ -37,8 +44,15 @@ export default function TeacherLayout({
   // Show nothing while checking auth (except on login page)
   if (!isLoginPage && (isLoading || !user)) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50 flex items-center justify-center">
-        <div className="animate-pulse text-orange-600">Loading...</div>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <video
+          src="/loading_3d.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-32 h-32 object-contain"
+        />
       </div>
     )
   }
@@ -48,42 +62,56 @@ export default function TeacherLayout({
     return <>{children}</>
   }
 
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    const confirmLogout = window.confirm("caution: you are about to be logged out. any unsaved changes will require resubmission. proceed to logout?")
+    if (confirmLogout) {
+      const userName = user?.firstName || "user"
+      // Logout will be handled on the goodbye page to prevent layout conflict
+      router.push(`/goodbye?name=${encodeURIComponent(userName)}`)
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-primary/5 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_var(--tw-gradient-stops))] from-orange-200/30 via-transparent to-transparent pointer-events-none" />
-      
+    <div className="min-h-screen bg-transparent text-slate-900">
+      {/* Background handled globally by globals.css */}
+
       {/* Header */}
-      <header className="relative glass sticky top-0 z-50">
+      <header className="relative sticky top-0 z-50 backdrop-blur-xl bg-white/40 border-b border-blue-500/10">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="p-2 rounded-xl glass-card">
-              <GraduationCap className="w-6 h-6 text-primary" />
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">Murph</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 font-medium">
-              Teacher
+          <button
+            onClick={handleLogoClick}
+            className="flex items-center gap-2 group outline-none text-left"
+          >
+            <Logo size="md" showText={false} className="group-hover:scale-105 transition-transform" />
+            <span className={`${dmSans.className} text-[10px] px-2.5 py-1 rounded-full bg-blue-100/50 border border-blue-500/20 text-blue-700 font-black uppercase tracking-widest shadow-sm`}>
+              teacher
             </span>
-          </Link>
-          
+          </button>
+
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => {
+          <nav className="hidden md:flex items-center gap-1 relative">
+            {navItems.map((item, index) => {
               const Icon = item.icon
               const isActive = pathname === item.href || (item.href !== "/teacher" && pathname.startsWith(item.href))
               const isExactMatch = pathname === item.href
+              const isCurrentActive = item.href === "/teacher" ? isExactMatch : isActive
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    (item.href === "/teacher" ? isExactMatch : isActive)
-                      ? "bg-orange-100 text-orange-600"
-                      : "text-gray-500 hover:text-gray-700 hover:bg-orange-50"
+                    "relative flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-300 z-10",
+                    isCurrentActive
+                      ? "text-blue-600 bg-blue-100/50 shadow-sm"
+                      : "text-slate-500 hover:text-slate-900 hover:bg-black/5"
                   )}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className={cn(
+                    "w-4 h-4 transition-transform duration-300",
+                    isCurrentActive && "scale-110"
+                  )} />
                   {item.label}
                 </Link>
               )
@@ -92,36 +120,52 @@ export default function TeacherLayout({
 
           {/* User Info */}
           {user && (
-            <Link href="/teacher/settings" className="hidden md:flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-orange-50 transition-all">
-              <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
-                <User className="w-4 h-4 text-orange-600" />
+            <Link href="/teacher/settings" className="hidden md:flex items-center gap-3 px-4 py-2 rounded-2xl hover:bg-black/5 transition-all border border-transparent hover:border-blue-500/10">
+              <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-500/20 flex items-center justify-center overflow-hidden shadow-inner">
+                {user.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt="profile"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <User className="w-4 h-4 text-blue-600" />
+                )}
               </div>
-              <span className="text-sm font-medium text-gray-700">{user.firstName || user.email.split("@")[0]}</span>
+              <span className="text-sm font-bold text-slate-700 tracking-tight capitalize">{user.firstName || user.email.split("@")[0]}</span>
             </Link>
           )}
         </div>
       </header>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 glass z-50">
-        <div className="flex items-center justify-around py-2">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 border-t border-blue-500/10 shadow-lg">
+        <div className="flex items-center justify-around py-2.5">
           {navItems.map((item) => {
             const Icon = item.icon
             const isActive = pathname === item.href || (item.href !== "/teacher" && pathname.startsWith(item.href))
             const isExactMatch = pathname === item.href
+            const isCurrentActive = item.href === "/teacher" ? isExactMatch : isActive
+
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium transition-all",
-                  (item.href === "/teacher" ? isExactMatch : isActive)
-                    ? "text-primary"
-                    : "text-muted-foreground"
+                  "flex flex-col items-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-90",
+                  isCurrentActive
+                    ? "text-blue-600"
+                    : "text-slate-400"
                 )}
               >
-                <Icon className="w-5 h-5" />
-                {item.label}
+                <Icon className={cn(
+                  "w-5 h-5 transition-all duration-300",
+                  isCurrentActive && "scale-110 text-blue-600"
+                )} />
+                <span className={cn(
+                  "transition-all duration-300",
+                  isCurrentActive && "text-blue-600"
+                )}>{item.label}</span>
               </Link>
             )
           })}
@@ -129,8 +173,10 @@ export default function TeacherLayout({
       </nav>
 
       {/* Main Content */}
-      <main className="relative pb-20 md:pb-0">
-        {children}
+      <main className="relative pb-24 md:pb-0">
+        <PageTransition>
+          {children}
+        </PageTransition>
       </main>
     </div>
   )

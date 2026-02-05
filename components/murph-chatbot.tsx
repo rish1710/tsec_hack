@@ -1,142 +1,36 @@
 "use client"
 
 import React, { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 import { Send, BookOpen, Clock, IndianRupee, Sparkles, Package, RotateCcw } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-// Mock data for modules and learning paths
-const learningModules = [
-  {
-    id: 1,
-    name: "Python Fundamentals",
-    field: "programming",
-    duration: 45,
-    pricePerMin: 5,
-    teacher: "Priya Sharma",
-    rating: 4.8,
-    description: "Learn variables, data types, loops, and functions",
-    topics: ["Variables", "Loops", "Functions", "Data Types"],
-  },
-  {
-    id: 2,
-    name: "React for Beginners",
-    field: "programming",
-    duration: 60,
-    pricePerMin: 6,
-    teacher: "Arjun Patel",
-    rating: 4.9,
-    description: "Components, props, state, and hooks explained",
-    topics: ["Components", "Props", "State", "Hooks"],
-  },
-  {
-    id: 3,
-    name: "Data Structures & Algorithms",
-    field: "programming",
-    duration: 90,
-    pricePerMin: 7,
-    teacher: "Rahul Verma",
-    rating: 4.7,
-    description: "Arrays, linked lists, trees, and sorting algorithms",
-    topics: ["Arrays", "Linked Lists", "Trees", "Sorting"],
-  },
-  {
-    id: 4,
-    name: "Calculus Basics",
-    field: "mathematics",
-    duration: 50,
-    pricePerMin: 5,
-    teacher: "Sneha Gupta",
-    rating: 4.6,
-    description: "Limits, derivatives, and integrals made simple",
-    topics: ["Limits", "Derivatives", "Integrals"],
-  },
-  {
-    id: 5,
-    name: "Linear Algebra",
-    field: "mathematics",
-    duration: 55,
-    pricePerMin: 5,
-    teacher: "Amit Kumar",
-    rating: 4.8,
-    description: "Matrices, vectors, and transformations",
-    topics: ["Matrices", "Vectors", "Eigenvalues"],
-  },
-  {
-    id: 6,
-    name: "Conversational English",
-    field: "language",
-    duration: 30,
-    pricePerMin: 4,
-    teacher: "Maya Singh",
-    rating: 4.9,
-    description: "Improve your spoken English with real conversations",
-    topics: ["Speaking", "Pronunciation", "Vocabulary"],
-  },
-  {
-    id: 7,
-    name: "Guitar for Beginners",
-    field: "music",
-    duration: 40,
-    pricePerMin: 6,
-    teacher: "Karan Mehta",
-    rating: 4.7,
-    description: "Learn chords, strumming, and your first songs",
-    topics: ["Chords", "Strumming", "Songs"],
-  },
-  {
-    id: 8,
-    name: "Digital Marketing Basics",
-    field: "business",
-    duration: 45,
-    pricePerMin: 5,
-    teacher: "Neha Kapoor",
-    rating: 4.5,
-    description: "SEO, social media, and content marketing",
-    topics: ["SEO", "Social Media", "Content"],
-  },
-]
+// Types matching Backend API
+type ModuleRecommendation = {
+  module_id: string
+  title: string
+  estimated_minutes: number
+  estimated_cost: number
+}
 
-const bundles = [
-  {
-    id: 1,
-    name: "Full Stack Web Dev",
-    modules: [1, 2],
-    discount: 15,
-    description: "Python + React combo for aspiring developers",
-  },
-  {
-    id: 2,
-    name: "Math Foundations",
-    modules: [4, 5],
-    discount: 10,
-    description: "Calculus + Linear Algebra for engineering students",
-  },
-]
-
-// Mock past learning history
-const pastLearning = [
-  { moduleId: 1, completedAt: "2024-01-15", progress: 100 },
-  { moduleId: 4, completedAt: "2024-01-10", progress: 75 },
-]
+type ChatResponse = {
+  intent: string
+  field: string
+  recommended_modules: ModuleRecommendation[]
+  bundle_offer?: string
+  explanation: string
+}
 
 type Message = {
   id: number
   sender: "user" | "murph"
   text: string
-  recommendations?: typeof learningModules
-  bundle?: typeof bundles[0]
+  recommendations?: ModuleRecommendation[]
+  bundle?: string
   isRevisit?: boolean
-}
-
-type ConversationState = {
-  stage: "greeting" | "understanding" | "clarifying" | "recommending" | "pricing" | "complete"
-  field?: string
-  goal?: string
-  level?: string
-  interests: string[]
 }
 
 export function MurphChatbot() {
@@ -144,14 +38,10 @@ export function MurphChatbot() {
     {
       id: 1,
       sender: "murph",
-      text: "Hi there! I'm Murph, your learning guide. I help you discover the right modules before you start learning. What would you like to explore today? You can tell me about a subject (like programming, math, music) or a specific skill you want to learn.",
+      text: "hi there! i'm murph, your learning guide. i help you discover the right modules before you start learning. what would you like to explore today? you can tell me about a subject (like programming, math, music) or a specific skill you want to learn.",
     },
   ])
   const [input, setInput] = useState("")
-  const [conversationState, setConversationState] = useState<ConversationState>({
-    stage: "greeting",
-    interests: [],
-  })
   const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -163,385 +53,195 @@ export function MurphChatbot() {
     scrollToBottom()
   }, [messages])
 
-  const addMurphMessage = (text: string, extras?: Partial<Message>) => {
-    setIsTyping(true)
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: prev.length + 1,
-          sender: "murph",
-          text,
-          ...extras,
-        },
-      ])
-      setIsTyping(false)
-    }, 800)
-  }
-
-  const detectIntent = (input: string): { field?: string; goal?: string; level?: string } => {
-    const lower = input.toLowerCase()
-    
-    // Detect field
-    let field: string | undefined
-    if (lower.includes("python") || lower.includes("react") || lower.includes("programming") || lower.includes("code") || lower.includes("web") || lower.includes("dsa") || lower.includes("algorithm")) {
-      field = "programming"
-    } else if (lower.includes("math") || lower.includes("calculus") || lower.includes("algebra") || lower.includes("geometry")) {
-      field = "mathematics"
-    } else if (lower.includes("english") || lower.includes("language") || lower.includes("speak")) {
-      field = "language"
-    } else if (lower.includes("guitar") || lower.includes("music") || lower.includes("piano") || lower.includes("sing")) {
-      field = "music"
-    } else if (lower.includes("marketing") || lower.includes("business") || lower.includes("startup")) {
-      field = "business"
-    }
-
-    // Detect level
-    let level: string | undefined
-    if (lower.includes("beginner") || lower.includes("start") || lower.includes("new") || lower.includes("basic")) {
-      level = "beginner"
-    } else if (lower.includes("intermediate") || lower.includes("some experience")) {
-      level = "intermediate"
-    } else if (lower.includes("advanced") || lower.includes("expert")) {
-      level = "advanced"
-    }
-
-    // Detect specific goal
-    let goal: string | undefined
-    if (lower.includes("job") || lower.includes("career") || lower.includes("interview")) {
-      goal = "career"
-    } else if (lower.includes("exam") || lower.includes("test") || lower.includes("certification")) {
-      goal = "exam"
-    } else if (lower.includes("hobby") || lower.includes("fun") || lower.includes("interest")) {
-      goal = "hobby"
-    } else if (lower.includes("project") || lower.includes("build") || lower.includes("create")) {
-      goal = "project"
-    }
-
-    return { field, goal, level }
-  }
-
-  const getRecommendations = (field?: string, level?: string): typeof learningModules => {
-    let filtered = learningModules
-    
-    if (field) {
-      filtered = filtered.filter((m) => m.field === field)
-    }
-    
-    if (level === "beginner") {
-      filtered = filtered.filter((m) => 
-        m.name.toLowerCase().includes("beginner") || 
-        m.name.toLowerCase().includes("fundamental") ||
-        m.name.toLowerCase().includes("basic")
-      )
-    }
-    
-    // If no specific matches, return top rated in the field
-    if (filtered.length === 0) {
-      filtered = field 
-        ? learningModules.filter((m) => m.field === field)
-        : learningModules.slice(0, 3)
-    }
-    
-    return filtered.slice(0, 3)
-  }
-
-  const checkForRevisits = (): typeof learningModules => {
-    return pastLearning
-      .filter((p) => p.progress < 100)
-      .map((p) => learningModules.find((m) => m.id === p.moduleId))
-      .filter(Boolean) as typeof learningModules
-  }
-
-  const findRelevantBundle = (field?: string): typeof bundles[0] | undefined => {
-    if (field === "programming") return bundles[0]
-    if (field === "mathematics") return bundles[1]
-    return undefined
-  }
-
-  const handleSend = (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!input.trim()) return
 
     const userMessage = input.trim()
-    setMessages((prev) => [
+    setMessages((prev: Message[]) => [
       ...prev,
-      { id: prev.length + 1, sender: "user", text: userMessage },
+      { id: prev.length + 1, sender: "user", text: userMessage.toLowerCase() },
     ])
     setInput("")
+    setIsTyping(true)
 
-    const intent = detectIntent(userMessage)
+    try {
+      // Call Backend API
+      const res = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage }),
+      })
 
-    // Update conversation state based on detected intent
-    const newState = { ...conversationState }
-    if (intent.field) newState.field = intent.field
-    if (intent.goal) newState.goal = intent.goal
-    if (intent.level) newState.level = intent.level
+      if (!res.ok) throw new Error("Failed to fetch response")
 
-    // Process based on conversation stage
-    if (conversationState.stage === "greeting" || conversationState.stage === "understanding") {
-      if (intent.field) {
-        // We have a field, ask clarifying questions
-        newState.stage = "clarifying"
-        setConversationState(newState)
+      const data: ChatResponse = await res.json()
 
-        if (!intent.level) {
-          addMurphMessage(
-            `Great choice! ${intent.field.charAt(0).toUpperCase() + intent.field.slice(1)} is a fantastic area to explore. To recommend the best modules for you, could you tell me your current level? Are you a beginner, intermediate, or looking for advanced content?`
-          )
-        } else {
-          // We have both field and level, recommend
-          newState.stage = "recommending"
-          setConversationState(newState)
-          const recommendations = getRecommendations(intent.field, intent.level)
-          const revisits = checkForRevisits()
-          const bundle = findRelevantBundle(intent.field)
+      setTimeout(() => {
+        setMessages((prev: Message[]) => [
+          ...prev,
+          {
+            id: prev.length + 1,
+            sender: "murph",
+            text: data.explanation.toLowerCase(),
+            recommendations: data.recommended_modules,
+            bundle: data.bundle_offer,
+          },
+        ])
+        setIsTyping(false)
+      }, 500)
 
-          let responseText = `Based on your interest in ${intent.field} at the ${intent.level} level, here are my top recommendations:`
-          
-          addMurphMessage(responseText, { recommendations })
-
-          // Follow up with bundle or revisit suggestions
-          setTimeout(() => {
-            if (bundle) {
-              addMurphMessage(
-                `I also noticed you might be interested in our "${bundle.name}" bundle which includes multiple related modules at ${bundle.discount}% off!`,
-                { bundle }
-              )
-            }
-            if (revisits.length > 0) {
-              setTimeout(() => {
-                addMurphMessage(
-                  "You also have some incomplete modules. Would you like to revisit them at a discounted rate?",
-                  { recommendations: revisits, isRevisit: true }
-                )
-              }, 1000)
-            }
-          }, 1500)
-        }
-      } else {
-        // No clear field detected, ask clarifying question
-        newState.stage = "understanding"
-        setConversationState(newState)
-        addMurphMessage(
-          "I'd love to help you find the perfect learning path! Could you tell me more about what area interests you? For example:\n\n- Programming (Python, React, Data Structures)\n- Mathematics (Calculus, Linear Algebra)\n- Languages (English conversation)\n- Music (Guitar, Piano)\n- Business (Digital Marketing)"
-        )
-      }
-    } else if (conversationState.stage === "clarifying") {
-      // User is providing more details
-      if (intent.level || userMessage.toLowerCase().includes("yes") || userMessage.length < 20) {
-        newState.stage = "recommending"
-        newState.level = intent.level || "beginner"
-        setConversationState(newState)
-
-        const recommendations = getRecommendations(conversationState.field, newState.level)
-        const bundle = findRelevantBundle(conversationState.field)
-
-        addMurphMessage(
-          `Perfect! Here are the best ${conversationState.field} modules for ${newState.level} learners:`,
-          { recommendations }
-        )
-
-        if (bundle) {
-          setTimeout(() => {
-            addMurphMessage(
-              `Want to save money? Check out our "${bundle.name}" bundle - ${bundle.description}. You'll save ${bundle.discount}% compared to booking individually!`,
-              { bundle }
-            )
-          }, 1500)
-        }
-      } else {
-        // Need more clarification
-        addMurphMessage(
-          "Could you specify your experience level? Just say 'beginner', 'intermediate', or 'advanced' and I'll find the perfect match for you!"
-        )
-      }
-    } else if (conversationState.stage === "recommending") {
-      // User might be asking about pricing or selecting a module
-      if (userMessage.toLowerCase().includes("price") || userMessage.toLowerCase().includes("cost") || userMessage.toLowerCase().includes("how much")) {
-        newState.stage = "pricing"
-        setConversationState(newState)
-        addMurphMessage(
-          "Here's how our pricing works:\n\n- You pay per minute of actual learning time\n- Rates vary by teacher (Rs. 4-7 per minute)\n- You can stop anytime - no commitments\n- Bundles offer 10-15% discounts\n- Revisiting past modules gives you 20% off\n\nThe estimated costs shown include the full module duration, but you only pay for what you use!"
-        )
-      } else if (userMessage.toLowerCase().includes("book") || userMessage.toLowerCase().includes("start") || userMessage.toLowerCase().includes("begin") || userMessage.toLowerCase().includes("yes")) {
-        addMurphMessage(
-          "Excellent choice! To start a session, simply click on any recommended module above and you'll be connected with your teacher. Remember, you can pause or stop at any time. Happy learning!"
-        )
-      } else {
-        // New query, restart the flow
-        newState.stage = "understanding"
-        setConversationState(newState)
-        const newIntent = detectIntent(userMessage)
-        if (newIntent.field) {
-          const recommendations = getRecommendations(newIntent.field)
-          addMurphMessage(
-            `Switching gears! Here are some great ${newIntent.field} modules for you:`,
-            { recommendations }
-          )
-        } else {
-          addMurphMessage(
-            "Sure, what else would you like to explore? I can help you find modules in programming, math, languages, music, or business."
-          )
-        }
-      }
-    } else {
-      // Default response
-      addMurphMessage(
-        "I'm here to help you discover the right learning modules! Tell me what subject interests you, and I'll recommend the best options with transparent pricing."
-      )
+    } catch (error) {
+      console.error("Chat Error:", error)
+      setIsTyping(false)
+      setMessages((prev: Message[]) => [
+        ...prev,
+        {
+          id: prev.length + 1,
+          sender: "murph",
+          text: "i'm having trouble connecting to my brain right now. please try again later.",
+        },
+      ])
     }
   }
 
-  const formatPrice = (module: typeof learningModules[0]) => {
-    const total = module.duration * module.pricePerMin
-    return `Rs. ${total}`
-  }
-
   return (
-    <Card className="glass-card">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-foreground">
-          <div className="p-2 rounded-xl bg-orange-100">
-            <Sparkles className="w-5 h-5 text-orange-600" />
+    <Card className="bg-white border-slate-200 shadow-xl rounded-[32px] overflow-hidden">
+      <CardHeader className="bg-slate-50 border-b border-slate-100">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-2xl bg-blue-50 border border-blue-100">
+              <Sparkles className="w-5 h-5 text-blue-500" />
+            </div>
+            <div>
+              <CardTitle className="text-slate-900 text-xl font-bold tracking-tight">ask murph</CardTitle>
+              <CardDescription className="text-gray-600 text-sm font-medium">
+                your learning guide
+              </CardDescription>
+            </div>
           </div>
-          Ask Murph
-        </CardTitle>
-        <CardDescription className="text-muted-foreground">
-          Your learning guide - I help you discover the right modules before you spend.
-        </CardDescription>
+        </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0">
         {/* Chat Messages */}
-        <div className="h-[350px] overflow-y-auto mb-4 p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white/80 border border-orange-100/50 space-y-4">
+        <div className="h-[400px] overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-blue-500/20 scrollbar-track-transparent">
           {messages.map((message) => (
             <div
               key={message.id}
               className={cn(
-                "flex gap-3",
+                "flex gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300",
                 message.sender === "user" ? "flex-row-reverse" : "flex-row"
               )}
             >
               {message.sender === "murph" && (
-                <div className="p-2 rounded-xl bg-orange-100 h-fit">
-                  <Sparkles className="w-4 h-4 text-orange-600" />
+                <div className="p-2.5 rounded-2xl bg-blue-50 border border-blue-100 h-fit">
+                  <Sparkles className="w-4 h-4 text-blue-500" />
                 </div>
               )}
               <div
                 className={cn(
-                  "max-w-[80%] rounded-2xl px-4 py-3",
+                  "max-w-[85%] rounded-[24px] px-5 py-3.5 shadow-sm",
                   message.sender === "user"
-                    ? "bg-orange-500 text-white"
-                    : "bg-white border border-orange-100/50"
+                    ? "bg-blue-500 text-white font-bold"
+                    : "bg-slate-50 border border-slate-200 text-slate-900"
                 )}
               >
-                <p className={cn(
-                  "text-sm whitespace-pre-line",
-                  message.sender === "murph" && "text-gray-700"
-                )}>
+                <p className="text-[14px] leading-relaxed whitespace-pre-line">
                   {message.text}
                 </p>
 
+
                 {/* Module Recommendations */}
                 {message.recommendations && message.recommendations.length > 0 && (
-                  <div className="mt-3 space-y-2">
-                    {message.recommendations.map((module) => (
-                      <div
-                        key={module.id}
-                        className="p-3 rounded-xl bg-orange-50/80 border border-orange-100/50 hover:border-orange-200 transition-all cursor-pointer"
+                  <div className="mt-4 space-y-3">
+                    {message.recommendations.map((module, idx) => (
+                      <Link
+                        key={idx}
+                        href={`/student/course/${module.module_id}`}
+                        className="block p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 group"
                       >
-                        <div className="flex items-start justify-between mb-1">
-                          <span className="text-sm font-medium text-gray-800">
-                            {message.isRevisit && <RotateCcw className="w-3 h-3 inline mr-1" />}
-                            {module.name}
-                          </span>
-                          <span className="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">
-                            {module.rating} ★
+                        <div className="flex items-start justify-between mb-2">
+                          <span className="text-sm font-bold text-slate-900 group-hover:text-blue-600">
+                            {module.title.toLowerCase()}
                           </span>
                         </div>
-                        <p className="text-xs text-gray-500 mb-2">{module.description}</p>
-                        <div className="flex items-center justify-between text-xs">
-                          <div className="flex items-center gap-3 text-gray-500">
-                            <span className="flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
-                              {module.duration} min
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <IndianRupee className="w-3 h-3" />
-                              {module.pricePerMin}/min
+                        <div className="flex items-center justify-between text-[12px]">
+                          <div className="flex items-center gap-3 text-gray-600">
+                            <span className="flex items-center gap-1.5">
+                              <Clock className="w-3.5 h-3.5 text-blue-500" />
+                              {module.estimated_minutes} min
                             </span>
                           </div>
-                          <span className="font-medium text-orange-600">
-                            Est. {formatPrice(module)}
-                            {message.isRevisit && <span className="text-green-600 ml-1">(-20%)</span>}
+                          <span className="font-bold text-blue-600">
+                            Rs. {module.estimated_cost}
                           </span>
                         </div>
-                        <p className="text-xs text-gray-400 mt-1">with {module.teacher}</p>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 )}
 
                 {/* Bundle Offer */}
                 {message.bundle && (
-                  <div className="mt-3 p-3 rounded-xl bg-gradient-to-r from-orange-100 to-amber-50 border border-orange-200">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Package className="w-4 h-4 text-orange-600" />
-                      <span className="text-sm font-medium text-gray-800">{message.bundle.name}</span>
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
-                        {message.bundle.discount}% OFF
-                      </span>
+                  <div className="mt-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Package className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm font-bold text-slate-900 tracking-tight">bundle offer</span>
                     </div>
-                    <p className="text-xs text-gray-600">{message.bundle.description}</p>
+                    <p className="text-[13px] text-gray-600 leading-relaxed font-medium">{message.bundle.toLowerCase()}</p>
                   </div>
                 )}
               </div>
             </div>
           ))}
-          
+
           {isTyping && (
-            <div className="flex gap-3">
-              <div className="p-2 rounded-xl bg-orange-100 h-fit">
-                <Sparkles className="w-4 h-4 text-orange-600" />
+            <div className="flex gap-3 animate-pulse">
+              <div className="p-2.5 rounded-2xl bg-blue-50 border border-blue-100 h-fit">
+                <Sparkles className="w-4 h-4 text-blue-500" />
               </div>
-              <div className="bg-white border border-orange-100/50 rounded-2xl px-4 py-3">
-                <div className="flex gap-1">
-                  <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+              <div className="bg-slate-50 border border-slate-200 rounded-[24px] px-5 py-4">
+                <div className="flex gap-1.5">
+                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
+                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
+                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce" />
                 </div>
               </div>
             </div>
           )}
-          
+
           <div ref={messagesEndRef} />
         </div>
 
         {/* Input Form */}
-        <form onSubmit={handleSend} className="flex gap-2">
-          <Input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Tell me what you want to learn..."
-            className="flex-1 bg-white/80 border-orange-100/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-orange-400"
-          />
-          <Button type="submit" size="icon" className="bg-orange-500 hover:bg-orange-600 text-white">
-            <Send className="w-4 h-4" />
-            <span className="sr-only">Send message</span>
-          </Button>
-        </form>
+        <div className="p-6 bg-slate-50 border-t border-slate-100">
+          <form onSubmit={handleSend} className="flex gap-3">
+            <div className="relative flex-1">
+              <Input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="tell me what you want to learn..."
+                className="bg-white border-slate-200 text-slate-900 placeholder:text-gray-400 rounded-2xl h-12 focus:border-blue-500 transition-all font-medium pl-5"
+              />
+            </div>
+            <Button type="submit" size="icon" className="bg-blue-500 hover:bg-blue-400 text-white h-12 w-12 rounded-2xl shadow-[0_4px_15px_rgba(59,130,246,0.3)] transition-all shrink-0">
+              <Send className="w-5 h-5" />
+              <span className="sr-only">Send message</span>
+            </Button>
+          </form>
 
-        {/* Quick Suggestions */}
-        <div className="flex flex-wrap gap-2 mt-3">
-          {["Learn Python", "Math help", "English speaking", "Play guitar"].map((suggestion) => (
-            <button
-              key={suggestion}
-              onClick={() => setInput(suggestion)}
-              className="text-xs px-3 py-1.5 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors"
-            >
-              {suggestion}
-            </button>
-          ))}
+          {/* Quick Suggestions */}
+          <div className="flex flex-wrap gap-2 mt-4">
+            {["learn ai/ml", "python basics", "cybersecurity"].map((suggestion) => (
+              <button
+                key={suggestion}
+                onClick={() => setInput(suggestion)}
+                className="text-[11px] font-bold px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 hover:border-blue-300 hover:bg-blue-100 transition-all active:scale-95 tracking-wide"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
         </div>
       </CardContent>
     </Card>

@@ -1,132 +1,186 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
-import { GraduationCap, BookOpen, Users, Clock, DollarSign, Star, Award, Scale, Shield, RefreshCcw, Sparkles, BarChart3 } from "lucide-react"
+import { BookOpen, Award, DollarSign, RefreshCcw, Sparkles, BarChart3, Shield, Scale, Clock } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Logo } from "@/components/logo"
+import { PageTransition } from "@/components/page-transition"
+
+import { Inter, DM_Sans } from "next/font/google"
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["700"],
+})
 
 export default function LandingPage() {
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  const handleLogoClick = () => {
+    setIsExpanded(true)
+  }
+
   return (
-    <main className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-primary/5 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_var(--tw-gradient-stops))] from-orange-200/30 via-transparent to-transparent pointer-events-none" />
-      
-      <div className="relative flex flex-col items-center px-4 py-16">
-        {/* Logo and Tagline */}
-        <div className="flex flex-col items-center mb-8 text-center pt-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 rounded-2xl glass-card shadow-lg shadow-primary/20">
-              <GraduationCap className="w-10 h-10 text-orange-600" />
+    <PageTransition>
+      <main className="min-h-screen relative overflow-hidden bg-transparent">
+        {/* Background is global via RootLayout */}
+
+        {/* Initial State - Just the Logo */}
+        <div
+          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-4 transition-all duration-[1200ms] ${isExpanded ? 'opacity-0 pointer-events-none scale-110' : 'opacity-100 scale-100'}`}
+        >
+          {/* Light Overlay for Global Video on Landing */}
+          <div className="absolute inset-0 bg-white/40 z-[-1]" />
+
+          <div
+            onClick={handleLogoClick}
+            className="cursor-pointer transform transition-all duration-700 hover:scale-105 glow-blue-hover z-10"
+          >
+            <img
+              src="/final_logo_blue_murph.png"
+              alt="murph logo"
+              className="w-80 h-80 md:w-96 md:h-96 object-contain drop-shadow-2xl"
+            />
+          </div>
+          <p className="mt-12 text-blue-600/90 text-[16px] font-medium tracking-wide animate-pulse z-10">click to enter</p>
+        </div>
+
+        {/* Expanded State - Student/Teacher Choice */}
+        <div
+          className={`absolute inset-0 z-10 overflow-y-auto flex flex-col items-center justify-start py-16 px-4 transition-all duration-[1200ms] ${isExpanded ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}
+        >
+          <div className="max-w-6xl w-full space-y-12 my-auto">
+            {/* Logo and Branding */}
+            <div className={`flex flex-col items-center gap-4 transition-all duration-[1200ms] delay-100 ${isExpanded ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'}`}>
+              <Logo size="lg" showText={false} />
+              <h1 className={`${dmSans.className} text-[56px] md:text-[64px] font-bold tracking-tight text-blue-600 drop-shadow-xl glow-blue-light`}>
+                murph
+              </h1>
+              <h2 className="text-[28px] md:text-[32px] font-semibold text-slate-900 leading-tight transition-colors">
+                ai assistant
+              </h2>
+              <p className="text-[14px] md:text-[15px] font-normal text-slate-600 max-w-2xl mx-auto leading-relaxed text-center">
+                automated, pay-per-minute learning powered by ethical ai.
+                pay only for what you watch. fair reviews. transparent pricing.
+              </p>
             </div>
-            <h1 className="text-5xl font-bold tracking-tight bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">Murph</h1>
-          </div>
-          <p className="text-2xl font-medium text-orange-600 mb-2">Learn by the minute</p>
-          <p className="text-muted-foreground text-lg max-w-md">Pay only for what you watch. Fair reviews. Transparent pricing. Ethical AI.</p>
-        </div>
 
-        {/* Platform Highlights */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-4xl mb-10">
-          <div className="glass-card p-4 rounded-2xl text-center">
-            <RefreshCcw className="w-6 h-6 text-orange-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-gray-700">Auto Refunds</p>
-            <p className="text-xs text-muted-foreground">Unused time returned</p>
-          </div>
-          <div className="glass-card p-4 rounded-2xl text-center">
-            <Shield className="w-6 h-6 text-orange-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-gray-700">Fair Reviews</p>
-            <p className="text-xs text-muted-foreground">Credibility weighted</p>
-          </div>
-          <div className="glass-card p-4 rounded-2xl text-center">
-            <Sparkles className="w-6 h-6 text-orange-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-gray-700">AI Guidance</p>
-            <p className="text-xs text-muted-foreground">Murph helps decide</p>
-          </div>
-          <div className="glass-card p-4 rounded-2xl text-center">
-            <BarChart3 className="w-6 h-6 text-orange-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-gray-700">Explainable</p>
-            <p className="text-xs text-muted-foreground">No black-box AI</p>
-          </div>
-        </div>
-
-        {/* Role Selection Cards */}
-        <div className="grid md:grid-cols-2 gap-6 w-full max-w-4xl">
-          {/* Student Card */}
-          <Card className="group relative overflow-hidden glass-card hover:shadow-xl hover:shadow-orange-200/30 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <CardHeader className="relative">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-xl bg-orange-100">
-                  <BookOpen className="w-6 h-6 text-orange-600" />
-                </div>
-                <CardTitle className="text-2xl text-card-foreground">Student</CardTitle>
+            {/* Platform Highlights */}
+            <div className={`grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto transition-all duration-[1200ms] delay-200 ${isExpanded ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'}`}>
+              <div className="backdrop-blur-xl bg-white/60 border border-blue-500/30 p-4 rounded-2xl text-center hover:bg-white/80 transition-all duration-300 shadow-sm">
+                <RefreshCcw className="w-5 h-5 text-blue-600 mx-auto mb-2" />
+                <p className="text-[13px] font-medium text-slate-900">auto refunds</p>
+                <p className="text-[11px] text-slate-500">unused time returned</p>
               </div>
-              <CardDescription className="text-base text-muted-foreground">
-                Discover sessions, learn at your pace, and pay only for the time you use.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="relative space-y-4">
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-600">
-                  <DollarSign className="w-5 h-5 text-orange-500" />
-                  <span>Pay only for what you watch</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <RefreshCcw className="w-5 h-5 text-orange-500" />
-                  <span>Automatic refunds for unused time</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <Sparkles className="w-5 h-5 text-orange-500" />
-                  <span>Murph AI guides your learning</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <Clock className="w-5 h-5 text-orange-500" />
-                  <span>Discounted revisits and bundles</span>
-                </li>
-              </ul>
-              <Button asChild className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200/50">
-                <Link href="/student/login">Continue as Student</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Teacher Card */}
-          <Card className="group relative overflow-hidden glass-card hover:shadow-xl hover:shadow-orange-200/30 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-100/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <CardHeader className="relative">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-xl bg-orange-100">
-                  <Award className="w-6 h-6 text-orange-600" />
-                </div>
-                <CardTitle className="text-2xl text-card-foreground">Teacher</CardTitle>
+              <div className="backdrop-blur-xl bg-white/60 border border-blue-500/30 p-4 rounded-2xl text-center hover:bg-white/80 transition-all duration-300 shadow-sm">
+                <Shield className="w-5 h-5 text-blue-600 mx-auto mb-2" />
+                <p className="text-[13px] font-medium text-slate-900">fair reviews</p>
+                <p className="text-[11px] text-slate-500">credibility weighted</p>
               </div>
-              <CardDescription className="text-base text-muted-foreground">
-                Teach flexibly, get paid instantly, and earn bonuses for quality.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="relative space-y-4">
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-600">
-                  <Shield className="w-5 h-5 text-orange-500" />
-                  <span>Protection from unfair reviews</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <BarChart3 className="w-5 h-5 text-orange-500" />
-                  <span>Engagement-weighted grading</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <DollarSign className="w-5 h-5 text-orange-500" />
-                  <span>Set your price, earn bonuses</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-600">
-                  <Scale className="w-5 h-5 text-orange-500" />
-                  <span>Transparent, explainable evaluation</span>
-                </li>
-              </ul>
-              <Button asChild className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200/50">
-                <Link href="/teacher/login">Continue as Teacher</Link>
-              </Button>
-            </CardContent>
-          </Card>
+              <div className="backdrop-blur-xl bg-white/60 border border-blue-500/30 p-4 rounded-2xl text-center hover:bg-white/80 transition-all duration-300 shadow-sm">
+                <Sparkles className="w-5 h-5 text-blue-600 mx-auto mb-2" />
+                <p className="text-[13px] font-medium text-slate-900">ai guidance</p>
+                <p className="text-[11px] text-slate-500">murph helps decide</p>
+              </div>
+              <div className="backdrop-blur-xl bg-white/60 border border-blue-500/30 p-4 rounded-2xl text-center hover:bg-white/80 transition-all duration-300 shadow-sm">
+                <BarChart3 className="w-5 h-5 text-blue-600 mx-auto mb-2" />
+                <p className="text-[13px] font-medium text-slate-900">explainable</p>
+                <p className="text-[11px] text-slate-500">no black-box ai</p>
+              </div>
+            </div>
+
+            {/* Choose Your Path - Student/Teacher Cards */}
+            <div className={`transition-all duration-[1200ms] delay-300 ${isExpanded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+              <h3 className="text-[24px] font-semibold text-center text-slate-900 mb-8">choose your path</h3>
+
+              <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto pb-16">
+                {/* Student Card */}
+                <Card className="group relative overflow-hidden bg-white/80 border-2 border-blue-500/20 hover:border-blue-500/40 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] shadow-xl">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-30 group-hover:opacity-60 transition-opacity duration-300" />
+                  <CardHeader className="relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-xl bg-blue-50/50 border border-blue-500/20">
+                        <BookOpen className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <CardTitle className="text-[18px] font-bold text-slate-900 tracking-wide">student</CardTitle>
+                    </div>
+                    <CardDescription className="text-[14px] font-normal text-slate-600">
+                      discover sessions, learn at your pace, and pay only for the time you use.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="relative z-10 space-y-6">
+                    <ul className="space-y-3">
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <DollarSign className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>pay only for what you watch</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <RefreshCcw className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>automatic refunds for unused time</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <Sparkles className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>murph ai guides your learning</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <Clock className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>discounted revisits and bundles</span>
+                      </li>
+                    </ul>
+                    <Link href="/student/login" className="block mt-2">
+                      <button className="h-12 w-full rounded-full bg-blue-500 hover:bg-blue-400 text-white text-sm font-bold shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] transition-all duration-300">
+                        continue as student
+                      </button>
+                    </Link>
+                  </CardContent>
+                </Card>
+
+                {/* Teacher Card */}
+                <Card className="group relative overflow-hidden bg-white/80 border-2 border-blue-500/20 hover:border-blue-500/40 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] shadow-xl">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-30 group-hover:opacity-60 transition-opacity duration-300" />
+                  <CardHeader className="relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-xl bg-blue-50/50 border border-blue-500/20">
+                        <Award className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <CardTitle className="text-[18px] font-bold text-slate-900 tracking-wide">teacher</CardTitle>
+                    </div>
+                    <CardDescription className="text-[14px] font-normal text-slate-600">
+                      teach flexibly, get paid instantly, and earn bonuses for quality.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="relative z-10 space-y-6">
+                    <ul className="space-y-3">
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <Shield className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>protection from unfair reviews</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <BarChart3 className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>engagement-weighted grading</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <DollarSign className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>set your price, earn bonuses</span>
+                      </li>
+                      <li className="flex items-center gap-3 text-[14px] text-slate-600 group-hover:text-slate-900 transition-colors">
+                        <Scale className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                        <span>transparent, explainable evaluation</span>
+                      </li>
+                    </ul>
+                    <Link href="/teacher/login" className="block mt-2">
+                      <button className="h-12 w-full rounded-full bg-blue-500 hover:bg-blue-400 text-white text-sm font-bold shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] transition-all duration-300">
+                        continue as teacher
+                      </button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </PageTransition>
   )
 }
