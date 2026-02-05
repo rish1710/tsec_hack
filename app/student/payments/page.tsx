@@ -19,7 +19,8 @@ function TransactionHistory({ userId }: { userId: string }) {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/wallet/transactions/${userId}?limit=10`)
+        // Use persistence endpoint
+        fetch(`http://127.0.0.1:8000/api/wallet/transactions/student_1?limit=10`)
             .then(res => res.json())
             .then(data => {
                 setTransactions(data.transactions || [])
@@ -106,10 +107,10 @@ export default function PaymentsPage() {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/wallet/balance/demo_user`)
+        fetch(`http://127.0.0.1:8000/api/wallet/balance`)
             .then(res => res.json())
             .then(data => {
-                setBalance(data.balance)
+                setBalance(parseFloat(data.availableBalance || "0"))
                 setLoading(false)
             })
             .catch(err => {
@@ -142,9 +143,8 @@ export default function PaymentsPage() {
                         </div>
                     </div>
 
-                    {/* Deposit Button */}
                     <button
-                        onClick={() => alert("Payment gateway integration coming soon!")}
+                        onClick={() => window.location.href = "/student/payments/deposit/funding"}
                         className="w-full py-4 px-6 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
                     >
                         <span className="text-xl">+</span>
@@ -160,7 +160,7 @@ export default function PaymentsPage() {
                     <CardDescription>Your recent wallet activity</CardDescription>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <TransactionHistory userId="demo_user" />
+                    <TransactionHistory userId="student_1" />
                 </CardContent>
             </Card>
         </div>

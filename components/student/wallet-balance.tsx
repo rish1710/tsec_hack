@@ -13,22 +13,34 @@ interface WalletBalanceProps {
 
 export function WalletBalance({ userId, onAddFunds }: WalletBalanceProps) {
     const [balance, setBalance] = useState<number>(0)
+    const [stats, setStats] = useState({ added: 0, spent: 0 })
     const [loading, setLoading] = useState(true)
     const [isHovered, setIsHovered] = useState(false)
 
     useEffect(() => {
-        // Fetch wallet balance
-        fetch(`http://127.0.0.1:8000/wallet/balance/${userId}`)
-            .then(res => res.json())
-            .then(data => {
-                setBalance(data.balance)
-                setLoading(false)
-            })
-            .catch(err => {
-                console.error("Failed to fetch balance:", err)
-                setLoading(false)
-            })
-    }, [userId])
+        const fetchBalance = () => {
+            fetch(`http://127.0.0.1:8000/api/wallet/balance?user_id=student_1`)
+                .then(res => res.json())
+                .then(data => {
+                    const val = parseFloat(data.availableBalance || "0")
+                    setBalance(val)
+                    setStats({
+                        added: parseFloat(data.totalAdded || "0"),
+                        spent: parseFloat(data.totalSpent || "0")
+                    })
+                    setLoading(false)
+                })
+                .catch(err => {
+                    console.error("Failed to fetch balance:", err)
+                    setLoading(false)
+                })
+        }
+
+        fetchBalance() // Initial fetch
+        const interval = setInterval(fetchBalance, 3000) // Poll every 3s
+
+        return () => clearInterval(interval)
+    }, [])
 
     if (loading) {
         return <div className="text-sm text-gray-400">Loading...</div>
@@ -40,11 +52,11 @@ export function WalletBalance({ userId, onAddFunds }: WalletBalanceProps) {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            {/* Main Balance Display - Shows ₹₹₹ by default */}
+            {/* Main Balance Display */}
             <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 hover:bg-blue-100 transition-colors">
                 <span className="text-lg font-bold text-blue-600">₹</span>
                 <span className="text-sm font-bold text-blue-900">
-                    {isHovered ? `₹ ${balance.toFixed(2)}` : "₹₹₹"}
+                    {isHovered ? balance.toFixed(2) : "₹₹₹"}
                 </span>
             </button>
 
@@ -73,14 +85,14 @@ export function WalletBalance({ userId, onAddFunds }: WalletBalanceProps) {
                                     <TrendingUp className="w-3 h-3" />
                                     <span className="text-[10px] font-bold uppercase">Added</span>
                                 </div>
-                                <p className="text-sm font-bold text-green-900">₹ 500</p>
+                                <p className="text-sm font-bold text-green-900">₹ {stats.added.toFixed(0)}</p>
                             </div>
                             <div className="p-3 bg-red-50 rounded-lg">
                                 <div className="flex items-center gap-1 text-red-600 mb-1">
                                     <TrendingDown className="w-3 h-3" />
                                     <span className="text-[10px] font-bold uppercase">Spent</span>
                                 </div>
-                                <p className="text-sm font-bold text-red-900">₹ 0</p>
+                                <p className="text-sm font-bold text-red-900">₹ {stats.spent.toFixed(0)}</p>
                             </div>
                         </div>
 

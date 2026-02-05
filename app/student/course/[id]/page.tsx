@@ -57,9 +57,9 @@ export default function CoursePage() {
         return (
             <div className="max-w-5xl mx-auto px-4 py-8">
                 <div className="animate-pulse space-y-6">
-                    <div className="h-8 bg-cyan-950/40 rounded w-1/3"></div>
-                    <div className="h-64 bg-cyan-950/20 rounded-3xl"></div>
-                    <div className="h-48 bg-cyan-950/20 rounded-3xl"></div>
+                    <div className="h-8 bg-slate-200 rounded w-1/3"></div>
+                    <div className="h-64 bg-slate-100 rounded-3xl"></div>
+                    <div className="h-48 bg-slate-100 rounded-3xl"></div>
                 </div>
             </div>
         )
@@ -68,9 +68,9 @@ export default function CoursePage() {
     if (error || !course) {
         return (
             <div className="max-w-5xl mx-auto px-4 py-8 text-center flex flex-col items-center justify-center min-h-[60vh]">
-                <h1 className="text-2xl font-bold text-white mb-4 tracking-tight">course not found</h1>
-                <p className="text-gray-400 mb-6 font-medium">the course you're looking for doesn't exist.</p>
-                <Button onClick={() => router.push("/student")} className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-full px-8 h-12 transition-all">
+                <h1 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">course not found</h1>
+                <p className="text-gray-500 mb-6 font-medium">the course you're looking for doesn't exist.</p>
+                <Button onClick={() => router.push("/student")} className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full px-8 h-12 transition-all">
                     back to dashboard
                 </Button>
             </div>
@@ -78,13 +78,14 @@ export default function CoursePage() {
     }
 
     const handleStartSession = () => {
-        router.push("/student/live")
+        // Navigate to the new video session page 
+        router.push(`/student/learn/video/${courseId}`)
     }
 
     return (
         <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
             {/* Back Button */}
-            <Link href="/student" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+            <Link href="/student" className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors font-medium">
                 <ArrowLeft className="w-4 h-4" />
                 back to dashboard
             </Link>
@@ -93,19 +94,19 @@ export default function CoursePage() {
             <div className="space-y-6">
                 <div className="flex items-start justify-between">
                     <div className="space-y-3">
-                        <Badge className="bg-cyan-950/50 text-cyan-400 border border-cyan-500/30 font-bold tracking-tight px-3 py-1 rounded-full uppercase text-[10px]">{course.category}</Badge>
-                        <h1 className="text-[40px] font-bold text-white tracking-tighter leading-tight drop-shadow-xl">{course.title.toLowerCase()}</h1>
-                        <div className="flex flex-wrap items-center gap-6 text-sm text-gray-400 bg-white/5 py-3 px-5 rounded-2xl border border-white/5 backdrop-blur-sm w-fit">
-                            <div className="flex items-center gap-1.5 font-bold text-cyan-400">
+                        <Badge className="bg-blue-50 text-blue-600 border border-blue-100 font-bold tracking-tight px-3 py-1 rounded-full uppercase text-[10px]">{course.category}</Badge>
+                        <h1 className="text-[40px] font-bold text-slate-900 tracking-tighter leading-tight">{course.title.toLowerCase()}</h1>
+                        <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 bg-white py-3 px-5 rounded-2xl border border-slate-200 shadow-sm w-fit">
+                            <div className="flex items-center gap-1.5 font-bold text-yellow-500">
                                 <Star className="w-4 h-4 fill-current" />
-                                <span>{course.rating}</span>
+                                <span className="text-slate-700">{course.rating}</span>
                             </div>
                             <div className="flex items-center gap-1.5 font-medium">
-                                <Users className="w-4 h-4 text-gray-500" />
+                                <Users className="w-4 h-4 text-slate-400" />
                                 <span>{course.students_enrolled.toLocaleString()} students</span>
                             </div>
                             <div className="flex items-center gap-1.5 font-medium">
-                                <BookOpen className="w-4 h-4 text-gray-500" />
+                                <BookOpen className="w-4 h-4 text-slate-400" />
                                 <span>{course.level.toLowerCase()}</span>
                             </div>
                         </div>
@@ -113,13 +114,13 @@ export default function CoursePage() {
                 </div>
 
                 {/* Teacher Info */}
-                <div className="flex items-center gap-4 p-5 rounded-3xl bg-black/60 border border-white/10 backdrop-blur-xl shadow-2xl w-fit">
-                    <div className="w-14 h-14 rounded-full bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center shadow-inner">
-                        <span className="text-xl font-bold text-cyan-400">{course.teacher.charAt(0).toLowerCase()}</span>
+                <div className="flex items-center gap-4 p-4 rounded-3xl bg-white border border-slate-200 shadow-sm w-fit pr-8">
+                    <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center">
+                        <span className="text-lg font-bold text-blue-600">{course.teacher.charAt(0).toLowerCase()}</span>
                     </div>
                     <div>
-                        <p className="text-[12px] font-bold text-gray-500 tracking-wider">taught by</p>
-                        <p className="font-bold text-white text-lg">{course.teacher.toLowerCase()}</p>
+                        <p className="text-[11px] font-bold text-slate-500 tracking-wider uppercase">taught by</p>
+                        <p className="font-bold text-slate-900">{course.teacher.toLowerCase()}</p>
                     </div>
                 </div>
             </div>
@@ -129,26 +130,26 @@ export default function CoursePage() {
                 {/* Left Column - Course Details */}
                 <div className="lg:col-span-2 space-y-8">
                     {/* Description */}
-                    <Card className="bg-black/70 backdrop-blur-xl border-cyan-500/20 shadow-2xl rounded-3xl overflow-hidden">
-                        <CardHeader className="bg-white/5 border-b border-white/5">
-                            <CardTitle className="text-white text-xl font-bold tracking-tight">about this course</CardTitle>
+                    <Card className="bg-white border-slate-200 shadow-sm rounded-3xl overflow-hidden">
+                        <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
+                            <CardTitle className="text-slate-900 text-lg font-bold tracking-tight">about this course</CardTitle>
                         </CardHeader>
                         <CardContent className="pt-6">
-                            <p className="text-gray-300 leading-relaxed font-normal">{course.description.toLowerCase()}</p>
+                            <p className="text-slate-600 leading-relaxed font-normal">{course.description.toLowerCase()}</p>
                         </CardContent>
                     </Card>
 
                     {/* Syllabus */}
-                    <Card className="bg-black/70 backdrop-blur-xl border-cyan-500/20 shadow-2xl rounded-3xl overflow-hidden">
-                        <CardHeader className="bg-white/5 border-b border-white/5">
-                            <CardTitle className="text-white text-xl font-bold tracking-tight">what you'll learn</CardTitle>
+                    <Card className="bg-white border-slate-200 shadow-sm rounded-3xl overflow-hidden">
+                        <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
+                            <CardTitle className="text-slate-900 text-lg font-bold tracking-tight">what you'll learn</CardTitle>
                         </CardHeader>
                         <CardContent className="pt-6">
                             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {course.syllabus.map((topic, index) => (
-                                    <li key={index} className="flex items-start gap-3 p-3 rounded-2xl bg-cyan-950/20 border border-cyan-500/10">
-                                        <CheckCircle className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                                        <span className="text-gray-200 text-sm font-medium">{topic.toLowerCase()}</span>
+                                    <li key={index} className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700 text-sm font-medium">{topic.toLowerCase()}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -157,16 +158,16 @@ export default function CoursePage() {
 
                     {/* Prerequisites */}
                     {course.prerequisites.length > 0 && (
-                        <Card className="bg-black/70 backdrop-blur-xl border-cyan-500/20 shadow-2xl rounded-3xl overflow-hidden">
-                            <CardHeader className="bg-white/5 border-b border-white/5">
-                                <CardTitle className="text-white text-xl font-bold tracking-tight">prerequisites</CardTitle>
+                        <Card className="bg-white border-slate-200 shadow-sm rounded-3xl overflow-hidden">
+                            <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
+                                <CardTitle className="text-slate-900 text-lg font-bold tracking-tight">prerequisites</CardTitle>
                             </CardHeader>
                             <CardContent className="pt-6">
                                 <ul className="space-y-3">
                                     {course.prerequisites.map((prereq, index) => (
                                         <li key={index} className="flex items-center gap-3">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(6,182,212,0.8)]"></div>
-                                            <span className="text-gray-300 font-medium">{prereq.toLowerCase()}</span>
+                                            <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                                            <span className="text-slate-600 font-medium">{prereq.toLowerCase()}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -177,7 +178,7 @@ export default function CoursePage() {
                     {/* Tags */}
                     <div className="flex flex-wrap gap-2.5">
                         {course.tags.map((tag, index) => (
-                            <Badge key={index} variant="outline" className="border-cyan-500/30 text-cyan-400 bg-cyan-950/20 px-3 py-1 font-bold text-[11px] tracking-wide hover:bg-cyan-950/40 transition-colors">
+                            <Badge key={index} variant="secondary" className="bg-slate-100 text-slate-600 hover:bg-slate-200 px-3 py-1 font-bold text-[11px] tracking-wide transition-colors">
                                 {tag.toLowerCase()}
                             </Badge>
                         ))}
@@ -186,31 +187,31 @@ export default function CoursePage() {
 
                 {/* Right Column - Pricing & CTA */}
                 <div className="space-y-6">
-                    <Card className="bg-black/80 backdrop-blur-2xl border-2 border-cyan-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-[40px] overflow-hidden sticky top-24">
+                    <Card className="bg-white border-2 border-blue-100 shadow-xl shadow-blue-500/5 rounded-[32px] overflow-hidden sticky top-24">
                         <CardContent className="pt-8 space-y-8">
                             {/* Pricing */}
                             <div className="space-y-6">
-                                <div className="text-center p-6 rounded-[32px] bg-gradient-to-br from-cyan-950/40 to-black/40 border border-cyan-500/30 shadow-inner">
+                                <div className="text-center p-6 rounded-[24px] bg-slate-50 border border-slate-100">
                                     <div className="flex items-baseline justify-center gap-1 mb-1">
-                                        <span className="text-4xl font-black text-white tracking-tighter">Rs. {course.estimated_cost}</span>
+                                        <span className="text-4xl font-black text-slate-900 tracking-tighter">Rs. {course.estimated_cost}</span>
                                     </div>
-                                    <p className="text-[12px] font-bold text-cyan-400/70 tracking-widest uppercase">estimated total cost</p>
+                                    <p className="text-[11px] font-bold text-slate-400 tracking-widest uppercase">estimated total cost</p>
                                 </div>
 
                                 <div className="space-y-4 px-2">
                                     <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2.5 text-gray-400">
-                                            <Clock className="w-5 h-5 text-gray-500" />
+                                        <div className="flex items-center gap-2.5 text-slate-500">
+                                            <Clock className="w-5 h-5 text-slate-400" />
                                             <span className="font-semibold text-sm">duration</span>
                                         </div>
-                                        <span className="font-bold text-white tracking-wide">{course.duration_minutes} min</span>
+                                        <span className="font-bold text-slate-900 tracking-wide">{course.duration_minutes} min</span>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2.5 text-gray-400">
-                                            <DollarSign className="w-5 h-5 text-gray-500" />
+                                        <div className="flex items-center gap-2.5 text-slate-500">
+                                            <DollarSign className="w-5 h-5 text-slate-400" />
                                             <span className="font-semibold text-sm">rate</span>
                                         </div>
-                                        <span className="font-bold text-cyan-400 tracking-wide">Rs. {course.price_per_minute}/min</span>
+                                        <span className="font-bold text-blue-600 tracking-wide">Rs. {course.price_per_minute}/min</span>
                                     </div>
                                 </div>
                             </div>
@@ -218,25 +219,21 @@ export default function CoursePage() {
                             {/* CTA Button */}
                             <Button
                                 onClick={handleStartSession}
-                                className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black py-8 text-xl rounded-2xl shadow-[0_10px_30px_rgba(6,182,212,0.4)] hover:shadow-[0_15px_40px_rgba(6,182,212,0.5)] transform hover:scale-[1.02] active:scale-[0.98] transition-all"
+                                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-8 text-lg rounded-2xl shadow-lg shadow-blue-200 hover:shadow-blue-300 transform hover:scale-[1.02] active:scale-[0.98] transition-all"
                             >
-                                <Play className="w-6 h-6 mr-2 fill-current" />
+                                <Play className="w-5 h-5 mr-2 fill-current" />
                                 start learning now
                             </Button>
 
                             {/* Additional Info */}
-                            <div className="pt-6 border-t border-white/5 space-y-3 text-[11px] font-bold text-gray-400 tracking-wide">
+                            <div className="pt-6 border-t border-slate-100 space-y-3 text-[11px] font-bold text-slate-400 tracking-wide">
                                 <p className="flex items-center gap-2">
-                                    <CheckCircle className="w-3.5 h-3.5 text-cyan-500" />
+                                    <CheckCircle className="w-3.5 h-3.5 text-blue-500" />
                                     pay only for time watched
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <CheckCircle className="w-3.5 h-3.5 text-cyan-500" />
+                                    <CheckCircle className="w-3.5 h-3.5 text-blue-500" />
                                     auto-refund for unwatched content
-                                </p>
-                                <p className="flex items-center gap-2">
-                                    <CheckCircle className="w-3.5 h-3.5 text-cyan-500" />
-                                    credibility-weighted pricing
                                 </p>
                             </div>
                         </CardContent>

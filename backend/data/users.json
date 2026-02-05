@@ -1,0 +1,199 @@
+{
+    "student_1": {
+        "balance": 1219.39,
+        "transactions": [
+            {
+                "id": "txn_24_1770264585.083451",
+                "amount": 297.5,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1219.39,
+                "created_at": "2026-02-05T09:39:45.083464"
+            },
+            {
+                "id": "txn_23_1770264552.354539",
+                "amount": -300.0,
+                "transaction_type": "payment",
+                "description": "Unlock Course: Next.js Complete Guide",
+                "balance_after": 921.89,
+                "created_at": "2026-02-05T09:39:12.355803"
+            },
+            {
+                "id": "txn_22_1770261918.54666",
+                "amount": 295.74,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1221.89,
+                "created_at": "2026-02-05T08:55:18.546674"
+            },
+            {
+                "id": "txn_21_1770261871.687238",
+                "amount": -299.4,
+                "transaction_type": "payment",
+                "description": "Unlock Course: Mastering Rag Courses: A Comprehensive Introduction",
+                "balance_after": 926.15,
+                "created_at": "2026-02-05T08:54:31.687253"
+            },
+            {
+                "id": "txn_20_1770261819.32339",
+                "amount": 295.16,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1225.55,
+                "created_at": "2026-02-05T08:53:39.323404"
+            },
+            {
+                "id": "txn_19_1770261765.772665",
+                "amount": -299.4,
+                "transaction_type": "payment",
+                "description": "Unlock Course: Mastering Rag Courses: A Comprehensive Introduction",
+                "balance_after": 930.39,
+                "created_at": "2026-02-05T08:52:45.777574"
+            },
+            {
+                "id": "txn_18_1770261436.61789",
+                "amount": 259.95,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1229.79,
+                "created_at": "2026-02-05T08:47:16.617904"
+            },
+            {
+                "id": "txn_17_1770261300.207748",
+                "amount": -270.0,
+                "transaction_type": "payment",
+                "description": "Unlock Course: The World of Rag: Unraveling Textiles and History",
+                "balance_after": 969.84,
+                "created_at": "2026-02-05T08:45:00.208375"
+            },
+            {
+                "id": "txn_16_1770260523.986672",
+                "amount": 224.75,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1239.84,
+                "created_at": "2026-02-05T08:32:03.986694"
+            },
+            {
+                "id": "txn_15_1770260518.368828",
+                "amount": -225.0,
+                "transaction_type": "payment",
+                "description": "Unlock Course: React Fundamentals",
+                "balance_after": 1015.09,
+                "created_at": "2026-02-05T08:31:58.370154"
+            },
+            {
+                "id": "txn_14_1770258996.834076",
+                "amount": 222.42,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1240.09,
+                "created_at": "2026-02-05T08:06:36.834099"
+            },
+            {
+                "id": "txn_13_1770258963.685957",
+                "amount": -225.0,
+                "transaction_type": "payment",
+                "description": "Unlock Course: React Fundamentals",
+                "balance_after": 1017.67,
+                "created_at": "2026-02-05T08:06:03.689959"
+            },
+            {
+                "id": "txn_12_1770258865.796444",
+                "amount": 296.67,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1242.67,
+                "created_at": "2026-02-05T08:04:25.796467"
+            },
+            {
+                "id": "txn_11_1770258822.08291",
+                "amount": -300.0,
+                "transaction_type": "payment",
+                "description": "Unlock Course: Reinforcement Learning Intro",
+                "balance_after": 946.0,
+                "created_at": "2026-02-05T08:03:42.086509"
+            },
+            {
+                "id": "txn_10_1770258506.791681",
+                "amount": 299.67,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 1246.0,
+                "created_at": "2026-02-05T07:58:26.791760"
+            },
+            {
+                "id": "txn_9_1770258506.783928",
+                "amount": -0.33,
+                "transaction_type": "payment",
+                "description": "Session Payment",
+                "balance_after": 946.33,
+                "created_at": "2026-02-05T07:58:26.783942"
+            },
+            {
+                "id": "txn_8_1770258460.43065",
+                "amount": 222.33,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 946.66,
+                "created_at": "2026-02-05T07:57:40.430687"
+            },
+            {
+                "id": "txn_7_1770258460.415817",
+                "amount": -2.67,
+                "transaction_type": "payment",
+                "description": "Session Payment",
+                "balance_after": 724.33,
+                "created_at": "2026-02-05T07:57:40.415841"
+            },
+            {
+                "id": "txn_6_1770258353.84265",
+                "amount": 222.5,
+                "transaction_type": "refund",
+                "description": "Unused Balance Refund",
+                "balance_after": 727.0,
+                "created_at": "2026-02-05T07:55:53.842676"
+            },
+            {
+                "id": "txn_5_1770258353.822142",
+                "amount": -2.5,
+                "transaction_type": "payment",
+                "description": "Session Payment",
+                "balance_after": 504.5,
+                "created_at": "2026-02-05T07:55:53.824274"
+            },
+            {
+                "id": "txn_4_1770257926.000361",
+                "amount": 500.0,
+                "transaction_type": "add_funds",
+                "description": "Deposit via Finternet",
+                "balance_after": 507.0,
+                "created_at": "2026-02-05T07:48:46.000374"
+            },
+            {
+                "id": "txn_3_1770257871.55351",
+                "amount": 4.0,
+                "transaction_type": "add_funds",
+                "description": "Deposit via Finternet",
+                "balance_after": 7.0,
+                "created_at": "2026-02-05T07:47:51.553627"
+            },
+            {
+                "id": "txn_2_1770257717.120867",
+                "amount": 2.0,
+                "transaction_type": "add_funds",
+                "description": "Deposit via Finternet",
+                "balance_after": 3.0,
+                "created_at": "2026-02-05T07:45:17.121316"
+            },
+            {
+                "id": "txn_1_1770257597.484821",
+                "amount": 1.0,
+                "transaction_type": "add_funds",
+                "description": "Deposit via Finternet",
+                "balance_after": 1.0,
+                "created_at": "2026-02-05T07:43:17.487635"
+            }
+        ]
+    }
+}

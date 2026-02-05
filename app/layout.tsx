@@ -43,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} antialiased relative`}>
+      <body className={`${inter.className} antialiased relative`} suppressHydrationWarning>
         {/* Global Immersive Video Background */}
         <video
           className="fixed inset-0 w-full h-full object-cover -z-10 mix-blend-multiply opacity-[0.8]"

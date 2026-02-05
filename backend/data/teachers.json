@@ -1,0 +1,77 @@
+{
+    "murph_ai": {
+        "total_ratings": 4,
+        "average_score": 0.142,
+        "raw_scores_sum": 0.5680000000000001,
+        "reviews": [
+            {
+                "score_data": {
+                    "raw_rating_score": 0.8,
+                    "retention_ratio": 0.0083,
+                    "retention_multiplier": 0.4,
+                    "final_module_score": 0.32
+                },
+                "note": "",
+                "session_id": "session_a9874228cda3",
+                "course_title": "Live Teaching Session",
+                "timestamp": "2026-02-05T09:39:59.731497"
+            },
+            {
+                "score_data": {
+                    "raw_rating_score": 0.62,
+                    "retention_ratio": 0.0372,
+                    "retention_multiplier": 0.4,
+                    "final_module_score": 0.248
+                },
+                "note": "",
+                "session_id": "session_6e9bbdcdcd6c",
+                "course_title": "Live Teaching Session",
+                "timestamp": "2026-02-05T08:47:39.648945"
+            },
+            {
+                "score_data": {
+                    "raw_rating_score": 0.8,
+                    "retention_ratio": 0.0122,
+                    "retention_multiplier": 0.4,
+                    "final_module_score": 0.32
+                },
+                "note": "",
+                "session_id": "session_17cafdf027a9",
+                "course_title": "Live Teaching Session",
+                "timestamp": "2026-02-05T08:55:36.553083"
+            },
+            {
+                "score_data": {
+                    "raw_rating_score": 0.83,
+                    "retention_ratio": 0.0142,
+                    "retention_multiplier": 0.4,
+                    "final_module_score": 0.332
+                },
+                "note": "",
+                "session_id": "session_fb32cc7e0855",
+                "course_title": "Live Teaching Session",
+                "timestamp": "2026-02-05T08:53:51.879554"
+            },
+            {
+                "timestamp": "2026-02-05T09:10:32.774868",
+                "course_title": "Live Teaching Session",
+                "score_data": {
+                    "retention_ratio": 1.0,
+                    "ratings_breakdown": {
+                        "overall_rating": 5
+                    },
+                    "final_module_score": 1.0
+                },
+                "note": "Great session, very clear!"
+            }
+        ],
+        "videos": {
+            "live_teaching_session": {
+                "title": "Live Teaching Session",
+                "views": 2,
+                "total_retention": 0.0455,
+                "avg_retention": 0.0227
+            }
+        }
+    }
+}

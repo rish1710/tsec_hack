@@ -50,6 +50,27 @@ export function MurphChatbot() {
   }
 
   useEffect(() => {
+    // Load History
+    fetch("http://127.0.0.1:8000/api/chat/history/student_1")
+      .then(res => res.json())
+      .then(data => {
+        if (data.history && data.history.length > 0) {
+          // Map backend history to UI format
+          const loadedMsgs: Message[] = data.history.map((m: any) => ({
+            id: m.id,
+            sender: m.sender,
+            text: m.text,
+            recommendations: m.recommendations,
+            bundle: m.bundle
+          }))
+          // Combine with initial greeting if history is empty, or just replace
+          setMessages(prev => [...loadedMsgs])
+        }
+      })
+      .catch(err => console.error("Failed to load chat history", err))
+  }, [])
+
+  useEffect(() => {
     scrollToBottom()
   }, [messages])
 
@@ -66,11 +87,20 @@ export function MurphChatbot() {
     setIsTyping(true)
 
     try {
+      // Map history for backend (filtering out current user message which is appended locally)
+      const history = messages.map(m => ({
+        sender: m.sender,
+        text: m.text
+      }))
+
       // Call Backend API
       const res = await fetch("http://127.0.0.1:8000/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage }),
+        body: JSON.stringify({
+          message: userMessage,
+          conversation_history: history
+        }),
       })
 
       if (!res.ok) throw new Error("Failed to fetch response")

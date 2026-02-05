@@ -1,21 +1,23 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { DollarSign, Gift, Calendar, TrendingUp, ArrowUpRight } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function EarningsPage() {
-  const [earningsData] = useState({
-    today: 2450,
-    thisWeek: 15800,
-    pending: 3200,
-    history: [
-      { date: "Feb 4, 2026", total: 2450, sessions: 8, bonus: 200 },
-      { date: "Feb 3, 2026", total: 3100, sessions: 10, bonus: 350 },
-      { date: "Feb 2, 2026", total: 1850, sessions: 6, bonus: 150 },
-      { date: "Feb 1, 2026", total: 2200, sessions: 7, bonus: 200 },
-    ]
+  const [earningsData, setEarningsData] = useState({
+    today: 0,
+    thisWeek: 0,
+    pending: 0,
+    history: [] as any[]
   })
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/teacher/earnings")
+      .then(res => res.json())
+      .then(data => setEarningsData(data))
+      .catch(err => console.error("Failed to fetch earnings", err))
+  }, [])
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
@@ -79,23 +81,28 @@ export default function EarningsPage() {
       </div>
 
       {/* Recent Activity */}
-      <h2 className="text-xl font-bold text-slate-900 tracking-tight mt-12 mb-6">payout history</h2>
+      <h2 className="text-xl font-bold text-slate-900 tracking-tight mt-12 mb-6">earnings history</h2>
       <Card className="bg-white border-slate-200 rounded-[24px] shadow-sm">
         <CardContent className="p-0">
           <div className="divide-y divide-slate-100">
-            {earningsData.history.map((day, idx) => (
-              <div key={idx} className="p-6 hover:bg-slate-50 transition-colors group">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <p className="text-sm text-gray-600 font-bold uppercase tracking-widest">{day.date.toLowerCase()}</p>
-                    <p className="text-gray-500 text-xs font-medium">{day.sessions} sessions completed</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xl font-black text-blue-600 tracking-tighter">Rs. {day.total.toLocaleString()}</p>
+            {earningsData.history.length === 0 ? (
+              <p className="p-6 text-center text-slate-400 italic">No earnings yet. Complete a session to see your revenue.</p>
+            ) : (
+              earningsData.history.map((item: any, idx: number) => (
+                <div key={idx} className="p-6 hover:bg-slate-50 transition-colors group">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <p className="text-sm text-slate-900 font-bold">{item.course_name?.toLowerCase() || "session"}</p>
+                      <p className="text-gray-500 text-xs font-medium">{item.time} • {item.retention}% retention</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xl font-black text-blue-600 tracking-tighter">Rs. {item.teacher_earned}</p>
+                      <p className="text-xs text-slate-400">of Rs. {item.student_paid} (70%)</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </CardContent>
       </Card>

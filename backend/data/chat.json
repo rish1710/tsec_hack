@@ -1,0 +1,15 @@
+{
+    "student_1": [
+        {
+            "id": 1,
+            "sender": "user",
+            "text": "suggest me some beginner level courses on java",
+            "timestamp": "2026-02-05T08:05:23.605682"
+        },
+        {
+            "id": 2,
+            "sender": "murph",
+            "text": "i'd recommend starting with 'java basics' or 'introduction to java programming' courses, which cover the fundamentals of java, such as data types, operators, and object-oriented programming concepts, perfect for beginners.",
+            "timestamp": "2026-02-05T08:05:26.185280",
+            "recommendations": [
+                

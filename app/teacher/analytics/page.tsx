@@ -1,17 +1,31 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { Users, Clock, Star, TrendingUp, BarChart3, Info, AlertCircle } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
 export default function AnalyticsPage() {
-  const [stats] = useState([
-    { title: "Total Students", value: "1,248", icon: Users, change: "+5% this month" },
-    { title: "Total Watch Time", value: "482h", icon: Clock, change: "+12% this month" },
-    { title: "Avg. Engagement", value: "84%", icon: BarChart3, change: "Top 2%" },
-    { title: "Rating Ratio", value: "4.9/5", icon: Star, change: "Verified" },
+  const [stats, setStats] = useState([
+    { title: "Total Students", value: "Loading...", icon: Users, change: "..." },
+    { title: "Total Watch Time", value: "Loading...", icon: Clock, change: "..." },
+    { title: "Avg. Engagement", value: "Loading...", icon: BarChart3, change: "..." },
+    { title: "Rating Ratio", value: "Loading...", icon: Star, change: "..." },
   ])
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/teacher/dashboard")
+      .then(res => res.json())
+      .then(data => {
+        setStats([
+          { title: "Total Students", value: "12 (Demo)", icon: Users, change: "+2 this week" },
+          { title: "Avg. Score", value: (data.credibility_weighted_average_rating || 0).toFixed(2), icon: Clock, change: "Top 5%" },
+          { title: "Engagement Band", value: data.engagement_band, icon: BarChart3, change: "Rising" },
+          { title: "Rating Ratio", value: `${(data.credibility_weighted_average_rating || 0).toFixed(1)}/5`, icon: Star, change: "Verified" },
+        ])
+      })
+      .catch(err => console.error("Failed to fetch analytics", err))
+  }, [])
 
   const earningsByDay = [
     { day: "Mon", earnings: 2100, projected: 2400 },
